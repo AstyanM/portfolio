@@ -2,7 +2,7 @@
 title: "Nano GPT"
 description: "Implémentation complète d'un Transformer GPT décodeur from scratch sur tenseurs PyTorch bruts sous torch.no_grad(), sans torch.nn, sans autograd ni torch.optim. Rétropropagation analytique et optimiseur AdamW entièrement manuels, validés par parité numérique à précision machine face à un oracle PyTorch."
 cardDescription: "Un Transformer GPT codé from scratch sur tenseurs bruts, avec rétropropagation et AdamW entièrement manuels."
-tags: ["Deep Learning", "NLP"]
+tags: ["deep-learning", "llm-nlp", "recherche"]
 cover: "../../../assets/images/projects/nano-gpt/cover.svg"
 lang: fr
 draft: false

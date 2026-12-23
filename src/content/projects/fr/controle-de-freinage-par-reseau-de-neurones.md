@@ -2,7 +2,7 @@
 title: "Contrôle de freinage par réseau de neurones"
 description: "Conception d'un système de freinage anti-blocage (ABS) intelligent utilisant des réseaux de neurones pour maintenir un ratio de glissement optimal. Le contrôleur NARMA-L2, basé sur une stratégie de linéarisation par retour, remplace les méthodes classiques de type PID."
 cardDescription: "Système ABS intelligent utilisant un contrôleur NARMA-L2."
-tags: ["Deep Learning", "Simulation", "Recherche"]
+tags: ["deep-learning", "simulation", "recherche"]
 cover: "../../../assets/images/projects/controle-de-freinage-par-reseau-de-neurones/cover.svg"
 lang: fr
 draft: false

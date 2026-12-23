@@ -2,7 +2,7 @@
 title: "Creation of a Tic-Tac-Toe Bot"
 description: "Development of a bot capable of playing Ultimate Tic-Tac-Toe using game tree search algorithms. The system uses the Negamax algorithm with alpha-beta pruning to compute the best move in real time."
 cardDescription: "Ultimate tic-tac-toe bot with Minimax, Negamax and alpha-beta pruning."
-tags: ["Simulation"]
+tags: ["simulation"]
 cover: "../../../assets/images/projects/creation-dun-bot-morpion/cover.svg"
 lang: en
 draft: true

@@ -2,7 +2,7 @@
 title: "Processing Enzymatic Sequences via Deep Learning"
 description: "Prediction of enzymatic activity on various substrates using a neural network trained on experimental data. The project explores biological sequence processing and various deep learning architectures to optimize predictions."
 cardDescription: "Predicting enzymatic activity on various substrates using neural networks."
-tags: ["Deep Learning", "Santé", "Recherche"]
+tags: ["deep-learning", "sante", "recherche"]
 cover: "../../../assets/images/projects/traitement-de-sequences-enzymatiques-via-deep-lear/cover.svg"
 lang: en
 draft: false

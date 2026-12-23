@@ -2,7 +2,7 @@
 title: "Apix"
 description: "Plateforme interne souveraine de routage d'experts et de détection de synergies entre projets, 100% locale, prête pour le déploiement air-gapped et sans aucun LLM génératif. Moteur hybride PostgreSQL + pgvector + pg_trgm, cloisonnement ACL strict à 3 niveaux, bouclier anti-surcharge et conformité RGPD/CSE by design."
 cardDescription: "Plateforme interne souveraine de routage d'experts et détection de synergies, 100% locale et sans LLM génératif."
-tags: ["Web", "NLP", "Sécurité"]
+tags: ["llm-nlp", "web-app", "securite"]
 cover: "../../../assets/images/projects/apix/cover.svg"
 lang: fr
 draft: false

@@ -2,7 +2,7 @@
 title: "Apix"
 description: "Sovereign internal platform for expert routing and project synergy detection, 100% local, air-gapped ready, and built without any generative LLM. Powered by a PostgreSQL + pgvector + pg_trgm hybrid search engine, strict 3-tier ACL isolation, an anti-overload shield, and GDPR/Works Council compliance by design."
 cardDescription: "Sovereign internal platform for expert routing and project synergy detection, 100% local and LLM-free."
-tags: ["Web", "NLP", "Sécurité"]
+tags: ["llm-nlp", "web-app", "securite"]
 cover: "../../../assets/images/projects/apix/cover.svg"
 lang: en
 draft: false

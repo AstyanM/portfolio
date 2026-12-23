@@ -3,7 +3,7 @@ title: "Making Medical Data Speak"
 description: "Application for exploiting unstructured data from Computerized Patient Records (CPR) based on medical reports and prescriptions, in collaboration with the Public Interest Group SIB. The system leverages OCR and natural language processing to support clinical decision-making."
 cardDescription: "Exploiting unstructured patient records with OCR and NLP for SIB."
 
-tags: ["NLP", "Santé", "Data Science"]
+tags: ["llm-nlp", "data-science", "sante"]
 cover: "../../../assets/images/projects/faire-parler-les-donnees-medicales/cover.svg"
 lang: en
 draft: false

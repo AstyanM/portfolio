@@ -2,7 +2,7 @@
 title: "Motivation Letter Writing Assistant"
 description: "Writing assistant for Parcoursup motivation letters, using a fine-tuned CamemBERT model to identify and structure the different sections of a motivation letter. The system also includes a spell-checking server based on LanguageTool."
 cardDescription: "Parcoursup writing assistant powered by CamemBERT to structure letters."
-tags: ["Deep Learning", "NLP", "Web"]
+tags: ["llm-nlp", "data-science", "web-app"]
 cover: "../../../assets/images/projects/redaction-de-projets-motives/cover.svg"
 lang: en
 draft: false
