@@ -264,8 +264,10 @@ const ogImage = cover && !cover.src.endsWith('.svg') ? cover.src : undefined;
 
   <script>
     function setupLightbox() {
-      const images = document.querySelectorAll('.prose img');
-      images.forEach(img => {
+      const images = document.querySelectorAll<HTMLImageElement>('.prose img');
+      images.forEach((img) => {
+        if (img.dataset.lightboxBound) return;
+        img.dataset.lightboxBound = 'true';
         img.classList.add('cursor-zoom-in', 'transition-transform', 'hover:scale-[1.01]');
         img.addEventListener('click', () => {
           const event = new CustomEvent('open-lightbox', {
@@ -284,7 +286,7 @@ const ogImage = cover && !cover.src.endsWith('.svg') ? cover.src : undefined;
 
       codeBlocks.forEach(pre => {
         // Skip if already has a copy button
-        if (pre.querySelector('.copy-button')) return;
+        if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
 
         // Create wrapper for positioning
         const wrapper = document.createElement('div');
@@ -325,11 +327,7 @@ const ogImage = cover && !cover.src.endsWith('.svg') ? cover.src : undefined;
       });
     }
 
-    // Run on initial load
-    setupLightbox();
-    setupCodeCopy();
-
-    // Run on View Transition navigation
+    // astro:page-load fires on initial load and after every View Transition navigation
     document.addEventListener('astro:page-load', () => {
       setupLightbox();
       setupCodeCopy();
