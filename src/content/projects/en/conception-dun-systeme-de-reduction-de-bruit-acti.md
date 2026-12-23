@@ -25,7 +25,7 @@ appendix:
   documents:
     - title: "TIPE Report"
       description: "Complete TIPE report on active noise reduction through phase opposition"
-      url: "/images/projects/conception-dun-systeme-de-reduction-de-bruit-acti/TIPE_Réduction_de_bruit_Astyan.pdf"
+      url: "/images/projects/conception-dun-systeme-de-reduction-de-bruit-acti/TIPE_Reduction_de_bruit_Astyan.pdf"
       type: pdf
   sources:
     - authors: "Kuo, S. M., Morgan, D. R."
