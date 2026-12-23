@@ -15,6 +15,7 @@ import {
   getSpotlightProject,
   toProjectCardItem,
 } from '@/lib/projects';
+import { PROFILE } from '@/data/profile';
 
 interface Props {
   lang: Lang;
@@ -40,13 +41,10 @@ const projectsData = await Promise.all(
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Astyan Martin',
-  url: 'https://astyanm.github.io/portfolio/',
-  jobTitle: lang === 'fr' ? 'Étudiant en ingénierie' : 'Engineering Student',
-  sameAs: [
-    'https://github.com/AstyanM',
-    'https://linkedin.com/in/astyan-martin',
-  ],
+  name: PROFILE.name,
+  url: PROFILE.siteUrl,
+  jobTitle: PROFILE.jobTitle[lang],
+  sameAs: [PROFILE.githubUrl, PROFILE.linkedinUrl],
 };
 ---
 

@@ -2,6 +2,7 @@
 import { Briefcase, GraduationCap, MapPin, Calendar } from 'lucide-react';
 import { useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
+import { EDUCATION, INTERNSHIPS } from '@/data/profile';
 
 interface Props {
   lang?: Lang;
@@ -9,183 +10,6 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 const t = useTranslations(lang);
-
-const translations = {
-  fr: {
-    education: [
-      {
-        name: "École Centrale de Lille",
-        location: "Lille",
-        period: "2023 - 2027",
-        detail: "Ingénieur généraliste",
-        icon: "centrale",
-        description: [
-          "Formation généraliste avec projets en data science et gestion de projet",
-          "Projet NLP/LLM avec le SIB pour l'aide à la décision clinique"
-        ]
-      },
-      {
-        name: "Università di Trento",
-        location: "Italie",
-        period: "Fév - Juin 2025",
-        detail: "Erasmus",
-        icon: "trento",
-        description: [
-          "Cours spécialisés en data science et intelligence artificielle"
-        ]
-      },
-      {
-        name: "Lycée Kléber",
-        location: "Strasbourg",
-        period: "2021 - 2023",
-        detail: "PCSI → PC*",
-        icon: "kleber",
-        description: [
-          "Spécialisation en Physique et Mathématiques",
-          "Préparation théorique et pratique aux concours"
-        ]
-      }
-    ],
-    internships: [
-      {
-        date: "À partir d'Avril 2027",
-        title: "Stage de fin d'études",
-        company: "À définir",
-        companyUrl: "",
-        location: "France / International",
-        upcoming: true,
-        description: []
-      },
-      {
-        date: "Mars - Juil 2026",
-        title: "Stagiaire IA",
-        company: "MBDA",
-        companyUrl: "https://www.mbda-systems.com/country-fr?rc=1",
-        location: "France",
-        upcoming: false,
-        description: [
-          "Conception d'un assistant RAG pour le développement logiciel embarqué",
-          "Création d'un pipeline d'indexation (documentation, code source C/ARM)",
-          "Évaluation des performances du modèle avec le framework Ragas"
-        ]
-      },
-      {
-        date: "Sept 2025 - Fév 2026",
-        title: "Stagiaire IA & Automatisation",
-        company: "Prevision",
-        companyUrl: "https://prepa-prevision.fr/",
-        location: "Paris",
-        upcoming: false,
-        description: [
-          "Développement fullstack d'outils d'aide à l'orientation",
-          "Fine-tuning d'IA à des fins éducatives",
-          "Automatisation de processus avec n8n"
-        ]
-      },
-      /* {
-        date: "Jan - Fév 2024",
-        title: "Stagiaire Technicien R&D",
-        company: "Ricoh Industrie France",
-        companyUrl: "https://www.ricoh-thermal.com/fr/",
-        location: "Wettolsheim",
-        upcoming: false,
-        description: [
-          "Tests et analyses des performances produits",
-          "Caractérisation des matériaux",
-          "Gestion et interprétation des données expérimentales"
-        ]
-      } */
-    ]
-  },
-  en: {
-    education: [
-      {
-        name: "École Centrale de Lille",
-        location: "Lille",
-        period: "2023 - 2027",
-        detail: "General Engineering",
-        icon: "centrale",
-        description: [
-          "Generalist training with projects in data science and project management",
-          "NLP/LLM project with SIB for clinical decision support"
-        ]
-      },
-      {
-        name: "Università di Trento",
-        location: "Italy",
-        period: "Feb - June 2025",
-        detail: "Erasmus",
-        icon: "trento",
-        description: [
-          "Specialized courses in data science and artificial intelligence"
-        ]
-      },
-      {
-        name: "Lycée Kléber",
-        location: "Strasbourg",
-        period: "2021 - 2023",
-        detail: "PCSI → PC*",
-        icon: "kleber",
-        description: [
-          "Specialization in Physics and Mathematics",
-          "Theoretical and practical preparation for competitive exams"
-        ]
-      }
-    ],
-    internships: [
-      {
-        date: "From April 2027",
-        title: "End-of-studies Internship",
-        company: "To be determined",
-        companyUrl: "",
-        location: "France / International",
-        upcoming: true,
-        description: []
-      },
-      {
-        date: "Mar - Jul 2026",
-        title: "AI Intern",
-        company: "MBDA",
-        companyUrl: "https://www.mbda-systems.com/country-fr?rc=1",
-        location: "France",
-        upcoming: false,
-        description: [
-          "Design of a RAG assistant for embedded software development",
-          "Creation of an indexing pipeline (documentation, C/ARM source code)",
-          "Performance evaluation of the model using the Ragas framework"
-        ]
-      },
-      {
-        date: "Sept 2025 - Feb 2026",
-        title: "AI & Automation Intern",
-        company: "Prevision",
-        companyUrl: "https://prepa-prevision.fr/",
-        location: "Paris",
-        upcoming: false,
-        description: [
-          "Fullstack development of orientation tools for students",
-          "AI fine-tuning for educational purposes",
-          "Process automation with n8n"
-        ]
-      },
-      /* {
-        date: "Jan - Feb 2024",
-        title: "R&D Technician Intern",
-        company: "Ricoh Industrie France",
-        companyUrl: "https://www.ricoh-thermal.com/fr/",
-        location: "Wettolsheim",
-        upcoming: false,
-        description: [
-          "Product performance testing and analysis",
-          "Material characterization",
-          "Management and interpretation of experimental data"
-        ]
-      } */
-    ]
-  }
-};
-
-const data = translations[lang] || translations.fr;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -211,19 +35,22 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
         <div class="relative space-y-6">
           <div class="timeline-line absolute top-0 left-0 ml-6 -translate-x-px w-0.5 bg-gradient-to-b from-foreground via-border to-transparent"></div>
-          {data.education.map((item) => (
+          {EDUCATION.map((item) => (
             <div class="relative flex items-start stagger-item-left">
-              <!-- Icon -->
+              <!-- School logo (CSS theme-aware, zero JS flash) -->
               <div class="w-12 h-12 rounded-lg bg-background border-2 border-foreground/30 flex items-center justify-center shrink-0 overflow-hidden z-10">
                 <img
                   src={`${base}/assets/schools/${item.icon}_light.png`}
                   alt={item.name}
-                  class="w-10 h-10 object-contain school-logo"
-                  data-logo-name={item.icon}
-                  data-base-path={base}
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  class="w-10 h-10 object-contain dark:hidden"
+                  loading="lazy"
                 />
-                <GraduationCap className="w-6 h-6 text-foreground hidden" />
+                <img
+                  src={`${base}/assets/schools/${item.icon}_dark.png`}
+                  alt={item.name}
+                  class="w-10 h-10 object-contain hidden dark:block"
+                  loading="lazy"
+                />
               </div>
 
               <!-- Connector -->
@@ -233,15 +60,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <div class="flex-1 p-4 rounded-xl border border-border bg-background-secondary">
                 <div class="flex items-start justify-between gap-2 mb-1">
                   <h4 class="font-semibold text-foreground">{item.name}</h4>
-                  <time class="text-xs text-foreground-secondary whitespace-nowrap">{item.period}</time>
+                  <time class="text-xs text-foreground-secondary whitespace-nowrap">{item.period[lang]}</time>
                 </div>
-                <p class="text-sm text-foreground mb-1">{item.detail}</p>
+                <p class="text-sm text-foreground mb-1">{item.detail[lang]}</p>
                 <p class="text-xs text-foreground-secondary flex items-center gap-1 mb-2">
                   <MapPin className="w-3 h-3" />
-                  {item.location}
+                  {item.location[lang]}
                 </p>
                 <ul class="space-y-1">
-                  {item.description.map((desc) => (
+                  {item.description[lang].map((desc) => (
                     <li class="text-sm text-foreground-secondary leading-relaxed flex items-start gap-2">
                       <span class="mt-1.5 w-1 h-1 rounded-full bg-foreground-secondary/50 shrink-0"></span>
                       {desc}
@@ -263,7 +90,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
         <div class="relative space-y-6">
           <div class="timeline-line absolute top-0 left-0 ml-5 -translate-x-px w-0.5 bg-gradient-to-b from-accent via-border to-transparent"></div>
-          {data.internships.map((item) => (
+          {INTERNSHIPS.map((item) => (
             <div class="relative flex items-start stagger-item-right">
               <!-- Timeline dot -->
               <div class={`flex items-center justify-center w-10 h-10 rounded-full border-2 bg-background shrink-0 z-10 ${item.upcoming ? 'border-accent animate-pulse-glow' : 'border-border'}`}>
@@ -283,11 +110,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                   )}
                   <time class="text-xs text-foreground-secondary flex items-center gap-1">
                     <Calendar className="w-3 h-3" />
-                    {item.date}
+                    {item.date[lang]}
                   </time>
                 </div>
 
-                <h4 class="font-semibold text-foreground">{item.title}</h4>
+                <h4 class="font-semibold text-foreground">{item.title[lang]}</h4>
                 {item.companyUrl ? (
                   <a
                     href={item.companyUrl}
@@ -295,24 +122,26 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                     rel="noopener noreferrer"
                     class="text-sm text-accent hover:text-accent-hover hover:underline transition-colors"
                   >
-                    {item.company}
+                    {item.company[lang]}
                   </a>
                 ) : (
-                  <p class="text-sm text-accent">{item.company}</p>
+                  <p class="text-sm text-accent">{item.company[lang]}</p>
                 )}
                 <p class="text-xs text-foreground-secondary flex items-center gap-1 mt-1 mb-2">
                   <MapPin className="w-3 h-3" />
-                  {item.location}
+                  {item.location[lang]}
                 </p>
 
-                <ul class="space-y-1">
-                  {item.description.map((desc) => (
-                    <li class="text-sm text-foreground-secondary leading-relaxed flex items-start gap-2">
-                      <span class="mt-1.5 w-1 h-1 rounded-full bg-foreground-secondary/50 shrink-0"></span>
-                      {desc}
-                    </li>
-                  ))}
-                </ul>
+                {item.description[lang].length > 0 && (
+                  <ul class="space-y-1">
+                    {item.description[lang].map((desc) => (
+                      <li class="text-sm text-foreground-secondary leading-relaxed flex items-start gap-2">
+                        <span class="mt-1.5 w-1 h-1 rounded-full bg-foreground-secondary/50 shrink-0"></span>
+                        {desc}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
           ))}
@@ -321,42 +150,3 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
   </div>
 </section>
-
-
-<script>
-  // Update logo sources when theme changes dynamically
-  function updateLogos() {
-    const isDark = document.documentElement.classList.contains('dark');
-    const logos = document.querySelectorAll('.school-logo');
-
-    logos.forEach((logo) => {
-      const img = logo as HTMLImageElement;
-      const logoName = img.dataset.logoName;
-      const basePath = img.dataset.basePath || '';
-
-      if (logoName) {
-        const theme = isDark ? 'dark' : 'light';
-        img.src = `${basePath}/assets/schools/${logoName}_${theme}.png`;
-      }
-    });
-  }
-
-  // Run on every page load (including ViewTransitions navigations)
-  document.addEventListener('astro:page-load', () => {
-    updateLogos();
-  });
-
-  // Listen for real-time theme changes
-  const observer = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      if (mutation.attributeName === 'class') {
-        updateLogos();
-      }
-    });
-  });
-
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['class']
-  });
-</script>

@@ -2,32 +2,21 @@
 import { Code2, Brain, Terminal, Globe } from 'lucide-react';
 import { useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
+import { TECH_STACK, type TechStackCategory } from '@/data/profile';
+
+interface Props {
+  lang?: Lang;
+}
 
 const { lang = 'en' } = Astro.props;
-const t = useTranslations(lang as Lang);
+const t = useTranslations(lang);
 
-const skills = [
-  {
-    category: "Languages",
-    icon: Code2,
-    items: ["Python", "TypeScript", "JavaScript", "SQL", "C", "LaTeX"]
-  },
-  {
-    category: "Frameworks & Web",
-    icon: Globe,
-    items: ["React", "Astro", "FastAPI", "TailwindCSS", "Node.js"]
-  },
-  {
-    category: "AI & ML",
-    icon: Brain,
-    items: ["Hugging Face", "LLMs", "Jupyter", "Ollama", "ComfyUI"]
-  },
-  {
-    category: "Tools & Infra",
-    icon: Terminal,
-    items: ["Git", "Docker", "PostgreSQL", "Railway", "n8n", "Linux", "Claude Code", "Antigravity"]
-  }
-];
+const icons: Record<TechStackCategory['id'], typeof Code2> = {
+  languages: Code2,
+  frameworks: Globe,
+  ai: Brain,
+  tools: Terminal,
+};
 ---
 
 <section class="pt-16 pb-20 md:pt-20 md:pb-28 bg-background-secondary/30 relative overflow-hidden">
@@ -38,15 +27,15 @@ const skills = [
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
-      {skills.map((skill) => {
-        const Icon = skill.icon;
+      {TECH_STACK.map((skill) => {
+        const Icon = icons[skill.id];
         return (
           <div class="bg-background-secondary p-6 rounded-xl border border-border/50 hover:border-accent/50 transition-colors group stagger-item-scale">
             <div class="flex items-center gap-3 mb-4">
               <div class="p-2 rounded-lg bg-accent/10 text-accent group-hover:bg-accent group-hover:text-white transition-colors">
                 <Icon className="w-6 h-6" />
               </div>
-              <h3 class="font-semibold text-foreground">{skill.category}</h3>
+              <h3 class="font-semibold text-foreground">{skill.label[lang]}</h3>
             </div>
             <div class="flex flex-wrap gap-2">
               {skill.items.map((item, i) => (

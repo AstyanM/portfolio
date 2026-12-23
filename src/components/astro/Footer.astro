@@ -1,5 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import { PROFILE } from '@/data/profile';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -10,14 +11,14 @@ const currentYear = new Date().getFullYear();
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2 text-foreground-secondary text-sm">
-        <span>&copy; {currentYear} Astyan Martin.</span>
+        <span>&copy; {currentYear} {PROFILE.name}.</span>
         <span>{t('footer.rights')}</span>
       </div>
 
       <div class="flex items-center gap-4">
         <!-- GitHub -->
         <a
-          href="https://github.com/AstyanM"
+          href={PROFILE.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="text-foreground-secondary hover:text-foreground transition-colors"
@@ -39,7 +40,7 @@ const currentYear = new Date().getFullYear();
 
         <!-- LinkedIn -->
         <a
-          href="https://linkedin.com/in/astyan-martin"
+          href={PROFILE.linkedinUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="text-foreground-secondary hover:text-foreground transition-colors"
@@ -60,7 +61,7 @@ const currentYear = new Date().getFullYear();
 
         <!-- Email -->
         <a
-          href="mailto:martinastyan.pro@gmail.com"
+          href={`mailto:${PROFILE.email}`}
           class="text-foreground-secondary hover:text-foreground transition-colors"
           title="Email"
         >
