@@ -228,5 +228,4 @@ Figure 11 : Différentes étapes du fonctionnement de l’API
 - **Code source et API documentée** : Disponible sur GitHub
 - **Documentation utilisateur et technique** : Explication détaillée des modules et guide d’utilisation
 - **Démonstrations vidéo** : Présentation des différentes fonctionnalités implémentées
-- **Article scientifique** : En cours de rédaction
 

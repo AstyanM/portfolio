@@ -228,5 +228,4 @@ Figure 11: Different Steps of API Operation
 - **Documented source code and API**: Available on GitHub
 - **User and technical documentation**: Detailed explanation of modules and usage guide
 - **Video demonstrations**: Presentation of different implemented features
-- **Scientific article**: In progress
 

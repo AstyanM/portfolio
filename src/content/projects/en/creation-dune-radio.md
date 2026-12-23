@@ -10,6 +10,13 @@ context: "centrale"
 teamSize: 2
 year: 2024
 month: 12
+impact:
+  - value: "94.35 MHz"
+    label: "FM station tuned and demodulated (Radio Campus)"
+  - value: "4th order"
+    label: "Chebyshev & Rauch active filters built"
+  - value: "20 dB"
+    label: "audio gain with Noise Gate (10 mVrms)"
 summary: "Turning an invisible electromagnetic wave into the voice of a radio host requires a surprisingly precise chain of electronics. We designed and built an FM receiver from scratch: filters to isolate the right frequency band, a synthesizer to lock onto a station, a PLL to extract the audio, and an amplifier to drive a speaker. Everything validated with LTSpice simulations before soldering."
 conclusion: |
   This project allowed us to explore the different steps of designing an FM receiver, from circuit theory to practical tests and simulations. Each module was optimized to ensure stable reception and optimal sound quality. This experience constitutes a solid foundation for deepening signal processing and radio frequency communication techniques.
