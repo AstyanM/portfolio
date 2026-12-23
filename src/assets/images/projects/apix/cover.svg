@@ -1,15 +1,11 @@
 <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .bg-l{fill:rgb(252,250,247)}.bg-d{fill:rgb(12,10,9);opacity:0}
     .ss{stroke:#78716c}.fs{fill:#78716c}
     .sa{stroke:#d97706}.fa{fill:#d97706}
     @media(prefers-color-scheme:dark){
-      .bg-l{opacity:0}.bg-d{opacity:1}
       .sa{stroke:#f59e0b}.fa{fill:#f59e0b}
     }
   </style>
-  <rect class="bg-l" width="640" height="360" rx="12"/>
-  <rect class="bg-d" width="640" height="360" rx="12"/>
   <defs>
     <linearGradient id="hive-hub" x1="276" y1="142" x2="364" y2="218" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#d97706"/>

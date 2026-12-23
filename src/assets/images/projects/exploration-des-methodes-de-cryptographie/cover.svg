@@ -1,13 +1,7 @@
 <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .bg-l{fill:rgb(252,250,247)}.bg-d{fill:rgb(12,10,9);opacity:0}
     .ss{stroke:#78716c}.fs{fill:#78716c}
-    @media(prefers-color-scheme:dark){
-      .bg-l{opacity:0}.bg-d{opacity:1}
-    }
   </style>
-  <rect class="bg-l" width="640" height="360" rx="12"/>
-  <rect class="bg-d" width="640" height="360" rx="12"/>
   <defs>
     <linearGradient id="ag" x1="220" y1="40" x2="420" y2="280" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#fbbf24"/>
