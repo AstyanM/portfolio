@@ -1,43 +1,56 @@
 <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .sa{stroke:#d97706}.fs{fill:#78716c}.ss{stroke:#78716c}
+    .sa{stroke:#d97706}.fa{fill:#d97706}.fs{fill:#78716c}.ss{stroke:#78716c}
     @media(prefers-color-scheme:dark){
-      .sa{stroke:#f59e0b}
+      .sa{stroke:#f59e0b}.fa{fill:#f59e0b}
     }
   </style>
   <defs>
-    <linearGradient id="ag1" x1="80" y1="60" x2="560" y2="300" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#fbbf24"/>
+    <linearGradient id="ag1" x1="84" y1="80" x2="556" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
     </linearGradient>
+    <clipPath id="admit-zone">
+      <rect x="368" y="64" width="196" height="220"/>
+    </clipPath>
   </defs>
+
   <!-- Horizontal axis -->
-  <line x1="80" y1="290" x2="560" y2="290" class="ss" stroke-width="1.5" opacity="0.4"/>
-  <!-- Tick marks -->
-  <g class="ss" stroke-width="1" opacity="0.3">
-    <line x1="160" y1="286" x2="160" y2="294"/><line x1="240" y1="286" x2="240" y2="294"/>
-    <line x1="320" y1="286" x2="320" y2="294"/><line x1="400" y1="286" x2="400" y2="294"/>
-    <line x1="480" y1="286" x2="480" y2="294"/>
+  <line x1="80" y1="284" x2="560" y2="284" class="ss" stroke-width="1.5" opacity="0.42"/>
+  <g class="ss" stroke-width="1.2" opacity="0.30">
+    <line x1="160" y1="280" x2="160" y2="288"/>
+    <line x1="240" y1="280" x2="240" y2="288"/>
+    <line x1="320" y1="280" x2="320" y2="288"/>
+    <line x1="400" y1="280" x2="400" y2="288"/>
+    <line x1="480" y1="280" x2="480" y2="288"/>
   </g>
-  <!-- Bell curve 1 (widest, most transparent) -->
-  <path d="M80 290 Q120 288 160 270 Q200 230 240 170 Q280 90 320 70 Q360 90 400 170 Q440 230 480 270 Q520 288 560 290"
-    stroke="url(#ag1)" stroke-width="2.5" fill="none" opacity="0.3"/>
-  <path d="M80 290 Q120 288 160 270 Q200 230 240 170 Q280 90 320 70 Q360 90 400 170 Q440 230 480 270 Q520 288 560 290 Z"
-    fill="url(#ag1)" opacity="0.06"/>
-  <!-- Bell curve 2 (medium) -->
-  <path d="M120 290 Q160 286 200 268 Q240 230 280 172 Q300 120 320 105 Q340 120 360 172 Q400 230 440 268 Q480 286 520 290"
-    stroke="url(#ag1)" stroke-width="2.5" fill="none" opacity="0.5"/>
-  <path d="M120 290 Q160 286 200 268 Q240 230 280 172 Q300 120 320 105 Q340 120 360 172 Q400 230 440 268 Q480 286 520 290 Z"
-    fill="url(#ag1)" opacity="0.1"/>
-  <!-- Bell curve 3 (narrowest, most opaque) -->
-  <path d="M180 290 Q210 286 250 264 Q280 224 300 175 Q310 140 320 130 Q330 140 340 175 Q360 224 390 264 Q430 286 460 290"
-    stroke="url(#ag1)" stroke-width="3" fill="none" opacity="0.8"/>
-  <path d="M180 290 Q210 286 250 264 Q280 224 300 175 Q310 140 320 130 Q330 140 340 175 Q360 224 390 264 Q430 286 460 290 Z"
-    fill="url(#ag1)" opacity="0.15"/>
-  <!-- Vertical dashed percentile lines -->
-  <line x1="280" y1="80" x2="280" y2="290" class="ss" stroke-width="1" stroke-dasharray="4 4" opacity="0.2"/>
-  <line x1="360" y1="80" x2="360" y2="290" class="ss" stroke-width="1" stroke-dasharray="4 4" opacity="0.2"/>
-  <!-- Peak marker -->
-  <circle cx="320" cy="70" r="5" fill="url(#ag1)" opacity="0.7"/>
-  <circle cx="320" cy="105" r="4" fill="url(#ag1)" opacity="0.6"/>
-  <circle cx="320" cy="130" r="4" fill="url(#ag1)" opacity="0.9"/>
+
+  <!-- Outer bell curve (overall applicant pool) -->
+  <path d="M84 284 Q124 282 164 264 Q204 226 244 166 Q282 90 320 74 Q358 90 396 166 Q436 226 476 264 Q516 282 556 284"
+        class="ss" stroke-width="2" opacity="0.34"/>
+  <path d="M84 284 Q124 282 164 264 Q204 226 244 166 Q282 90 320 74 Q358 90 396 166 Q436 226 476 264 Q516 282 556 284 Z"
+        fill="#78716c" opacity="0.05"/>
+
+  <!-- Middle bell curve -->
+  <path d="M124 284 Q164 280 204 262 Q244 224 282 168 Q302 120 320 106 Q338 120 358 168 Q396 224 436 262 Q476 280 516 284"
+        stroke="url(#ag1)" stroke-width="2.4" opacity="0.55"/>
+
+  <!-- Inner focused bell curve -->
+  <path d="M176 284 Q212 280 248 258 Q280 220 300 174 Q310 142 320 132 Q330 142 340 174 Q360 220 392 258 Q428 280 464 284"
+        stroke="url(#ag1)" stroke-width="2.8" opacity="0.86"/>
+  <path d="M176 284 Q212 280 248 258 Q280 220 300 174 Q310 142 320 132 Q330 142 340 174 Q360 220 392 258 Q428 280 464 284 Z"
+        fill="url(#ag1)" opacity="0.10"/>
+
+  <!-- Shaded admission probability tail to the right of candidate cursor -->
+  <path d="M124 284 Q164 280 204 262 Q244 224 282 168 Q302 120 320 106 Q338 120 358 168 Q396 224 436 262 Q476 280 516 284 Z"
+        fill="url(#ag1)" opacity="0.26" clip-path="url(#admit-zone)"/>
+
+  <!-- Median dashed reference -->
+  <line x1="320" y1="74" x2="320" y2="284" class="ss" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.28"/>
+
+  <!-- Candidate profile cursor (right of median -> high admission probability) -->
+  <line x1="368" y1="78" x2="368" y2="284" class="sa" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.82"/>
+  <circle cx="368" cy="184" r="11" fill="#fbbf24" opacity="0.22"/>
+  <circle cx="368" cy="184" r="5.5" fill="#fbbf24" opacity="0.95"/>
+  <circle cx="368" cy="284" r="3.5" class="fa" opacity="0.85"/>
 </svg>
