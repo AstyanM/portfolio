@@ -14,30 +14,38 @@ export function rehypeBaseUrl(config) {
       return;
     }
 
+    const prependBase = (value) => {
+      if (
+        typeof value === 'string' &&
+        value.startsWith('/') &&
+        !value.startsWith('//') &&
+        value !== base &&
+        !value.startsWith(`${base}/`)
+      ) {
+        return `${base}${value}`;
+      }
+      return value;
+    };
+
     visit(tree, 'element', (node) => {
       // Handle img tags
-      if (node.tagName === 'img' && node.properties && node.properties.src) {
-        const src = node.properties.src;
-        // Only prepend base to relative URLs starting with /
-        if (typeof src === 'string' && src.startsWith('/') && !src.startsWith('//')) {
-          node.properties.src = `${base}${src}`;
-        }
+      if (node.tagName === 'img' && node.properties?.src) {
+        node.properties.src = prependBase(node.properties.src);
       }
 
       // Handle video tags (for video content in markdown)
-      if (node.tagName === 'video' && node.properties && node.properties.src) {
-        const src = node.properties.src;
-        if (typeof src === 'string' && src.startsWith('/') && !src.startsWith('//')) {
-          node.properties.src = `${base}${src}`;
-        }
+      if (node.tagName === 'video' && node.properties?.src) {
+        node.properties.src = prependBase(node.properties.src);
       }
 
       // Handle source tags inside video/picture elements
-      if (node.tagName === 'source' && node.properties && node.properties.src) {
-        const src = node.properties.src;
-        if (typeof src === 'string' && src.startsWith('/') && !src.startsWith('//')) {
-          node.properties.src = `${base}${src}`;
-        }
+      if (node.tagName === 'source' && node.properties?.src) {
+        node.properties.src = prependBase(node.properties.src);
+      }
+
+      // Handle anchor links pointing to root-relative documents/assets/routes
+      if (node.tagName === 'a' && node.properties?.href) {
+        node.properties.href = prependBase(node.properties.href);
       }
     });
   };

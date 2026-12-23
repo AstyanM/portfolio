@@ -44,7 +44,7 @@ export function rehypeVideo() {
                     node.children = [
                         {
                             type: 'text',
-                            value: `Votre navigateur ne supporte pas la lecture de vidéos.`
+                            value: `Your browser does not support video playback. / Votre navigateur ne supporte pas la lecture de vidéos.`
                         }
                     ];
                 }
