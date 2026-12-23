@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "check": "astro check && tsc --noEmit",
     "build": "astro build",
+    "verify": "node scripts/verify-dist.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -29,8 +31,12 @@
     "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.4",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "typescript": "^5.0.0"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.15.5"
   }
 }

@@ -30,8 +30,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Type-check Astro & TypeScript
+        run: npm run check
+
       - name: Build Astro site
         run: npm run build
+
+      - name: Verify built links and assets
+        run: npm run verify
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
