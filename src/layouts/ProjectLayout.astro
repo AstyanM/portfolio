@@ -1,10 +1,9 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import { getLangFromUrl, useTranslations, getProjectsPath } from '@/i18n/utils';
-import { getTagClass, getTagLabel } from '@/lib/tags';
 import { getContextKind, getContextLabel } from '@/lib/contexts';
 import type { CollectionEntry } from 'astro:content';
-import { ExternalLink, ArrowLeft, Users, Calendar, Lock, Clock, Briefcase, GraduationCap, Code2 } from 'lucide-react';
+import { ExternalLink, ArrowLeft, Users, Calendar, Lock, Briefcase, GraduationCap, Code2 } from 'lucide-react';
 import ReadingProgress from '@/components/astro/ReadingProgress.astro';
 import Lightbox from '@/components/react/Lightbox';
 import TableOfContents from '@/components/astro/TableOfContents.astro';
@@ -24,8 +23,6 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const projectsPath = getProjectsPath(lang);
 
-const wordCount = (project.body ?? '').trim().split(/\s+/).filter(Boolean).length;
-const readingMinutes = Math.max(1, Math.round(wordCount / 220));
 const contextLabel = context ? getContextLabel(context, lang) : null;
 const contextKind = context ? getContextKind(context) : null;
 
@@ -112,23 +109,7 @@ const ogImage = `${base}/og/${lang}/${projectSlug}.png`;
               {teamLabel}
             </span>
           )}
-
-          <span class="inline-flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded-full bg-background-secondary border border-border">
-            <Clock className="w-3.5 h-3.5" />
-            ~{readingMinutes} {t('project.readingTime')}
-          </span>
         </div>
-
-        <!-- Tags -->
-        {
-          tags.length > 0 && (
-            <div class="flex flex-wrap gap-2 mb-6">
-              {tags.map((tag) => (
-                <span class={getTagClass(tag)}>{getTagLabel(tag, lang)}</span>
-              ))}
-            </div>
-          )
-        }
 
         <!-- Summary (vulgarized explanation for non-specialists) -->
         {summary && (

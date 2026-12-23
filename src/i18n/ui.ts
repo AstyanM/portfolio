@@ -38,7 +38,6 @@ export const ui = {
     'project.privateRepo': 'Dépôt privé',
     'project.impact': 'Résultats & Impact',
     'project.summary.label': 'En résumé',
-    'project.readingTime': 'min de lecture',
 
     // Contact
     'contact.title': 'Me Contacter',
@@ -149,7 +148,6 @@ export const ui = {
     'project.privateRepo': 'Private repository',
     'project.impact': 'Results & Impact',
     'project.summary.label': 'In a nutshell',
-    'project.readingTime': 'min read',
 
     // Contact
     'contact.title': 'Get in Touch',
