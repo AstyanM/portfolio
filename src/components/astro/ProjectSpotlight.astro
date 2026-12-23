@@ -1,37 +1,29 @@
 ---
-import { getEntry } from 'astro:content';
-import { getImage } from 'astro:assets';
 import { ArrowRight, Star } from 'lucide-react';
 import { getProjectPath, useTranslations } from '@/i18n/utils';
 import { getTagClass, getTagLabel } from '@/lib/tags';
+import {
+  getSpotlightProject,
+  resolveCoverUrl,
+  type ProjectEntry,
+} from '@/lib/projects';
 import type { Lang } from '@/i18n/ui';
 
-const { lang = 'en' } = Astro.props;
-const t = useTranslations(lang as Lang);
+interface Props {
+  lang?: Lang;
+  project?: ProjectEntry;
+}
 
-const projectSlug = 'simulateur-parcoursup';
-const fullSlug = `${lang}/${projectSlug}`;
-const project = await getEntry('projects', fullSlug);
+const { lang = 'en', project: providedProject } = Astro.props;
+const t = useTranslations(lang);
 
+const project = providedProject ?? (await getSpotlightProject(lang));
 if (!project) return null;
 
 const { data } = project;
+const projectSlug = project.slug.split('/')[1] ?? project.slug;
 const projectUrl = getProjectPath(projectSlug, lang);
-
-let coverUrl: string | undefined;
-if (data.cover) {
-  const isSvg = data.cover.src.endsWith('.svg');
-  if (isSvg) {
-    coverUrl = data.cover.src;
-  } else {
-    try {
-      const optimizedImage = await getImage({ src: data.cover, width: 800, format: 'webp' });
-      coverUrl = optimizedImage.src;
-    } catch {
-      coverUrl = data.cover.src;
-    }
-  }
-}
+const coverUrl = await resolveCoverUrl(data.cover);
 ---
 
 <section class="py-12 md:py-16 bg-background-secondary/20 rounded-xl">

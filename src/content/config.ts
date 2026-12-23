@@ -49,6 +49,8 @@ const projectsCollection = defineCollection({
     cover: image().optional(),
     lang: z.enum(['fr', 'en']).default('fr'),
     draft: z.boolean().default(false),
+    // Met le projet en avant dans la section Spotlight de la page d'accueil
+    featured: z.boolean().default(false),
     // Lien externe vers le projet (si applicable)
     liveUrl: z.string().url().optional(),
     // Lien vers le repo GitHub (si applicable)

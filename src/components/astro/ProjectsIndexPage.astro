@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectsPageClient from '@/components/react/ProjectsPageClient';
+import type { Lang } from '@/i18n/ui';
+import {
+  getPublishedProjects,
+  getYearCounts,
+  toProjectCardItem,
+} from '@/lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  fr: {
+    pageTitle: 'Projets | Astyan Martin',
+    pageDescription: 'Découvrez mes projets en ingénierie, IA, électronique et développement web.',
+    heading: 'Mes Projets',
+    intro:
+      'Une sélection de projets techniques mêlant exploration et innovation. Filtrez par année ou technologie pour trouver ce qui vous intéresse.',
+  },
+  en: {
+    pageTitle: 'Projects | Astyan Martin',
+    pageDescription: 'Discover my projects in engineering, AI, electronics and web development.',
+    heading: 'My Projects',
+    intro:
+      'A selection of technical projects combining exploration and innovation. Filter by year or technology to find what interests you.',
+  },
+}[lang];
+
+const projects = await getPublishedProjects(lang);
+const years = getYearCounts(projects);
+const projectsData = await Promise.all(
+  projects.map((project) => toProjectCardItem(project, lang))
+);
+---
+
+<BaseLayout title={copy.pageTitle} description={copy.pageDescription}>
+  <section class="pt-32 pb-16 md:pt-40 md:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <h1 class="text-4xl font-bold font-display text-foreground mb-4">{copy.heading}</h1>
+        <p class="text-lg text-foreground-secondary">{copy.intro}</p>
+      </div>
+
+      <ProjectsPageClient client:visible years={years} projects={projectsData} lang={lang} />
+    </div>
+  </section>
+</BaseLayout>

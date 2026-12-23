@@ -1,13 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
-import { getImage } from 'astro:assets';
 import ProjectCard from '@/components/react/ProjectCard';
-import { getLangFromUrl, useTranslations, getProjectPath } from '@/i18n/utils';
-import type { CollectionEntry } from 'astro:content';
-import type { Tag } from '@/consts';
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import {
+  getPublishedProjects,
+  toProjectCardItem,
+  type ProjectEntry,
+} from '@/lib/projects';
 
 interface Props {
-  currentProject: CollectionEntry<'projects'>;
+  currentProject: ProjectEntry;
 }
 
 const { currentProject } = Astro.props;
@@ -17,69 +18,27 @@ const t = useTranslations(lang);
 const currentTags = currentProject.data.tags;
 const currentSlug = currentProject.slug;
 
-// Get all projects in same language, excluding current
-const allProjects = await getCollection('projects', ({ data, slug }) => {
-  return data.lang === lang && !data.draft && slug !== currentSlug;
-});
+const allProjects = (await getPublishedProjects(lang)).filter(
+  (project) => project.slug !== currentSlug
+);
 
-// Calculate similarity: count common tags
-const projectsWithScore = allProjects.map((project) => {
-  const commonTags = project.data.tags.filter((tag) => currentTags.includes(tag));
-  return {
+// Rank by shared tag count, preserving recency order from getPublishedProjects
+const similarProjects = allProjects
+  .map((project) => ({
     project,
-    score: commonTags.length,
-  };
-});
-
-// Filter: only keep projects with at least 1 tag in common
-const similarProjects = projectsWithScore
+    score: project.data.tags.filter((tag) => currentTags.includes(tag)).length,
+  }))
   .filter((p) => p.score > 0)
-  .sort((a, b) => {
-    // Primary: more tags in common
-    if (b.score !== a.score) return b.score - a.score;
-    // Secondary: more recent year+month
-    const yearA = a.project.data.year ?? 0;
-    const yearB = b.project.data.year ?? 0;
-    if (yearA !== yearB) return yearB - yearA;
-    const monthA = a.project.data.month ?? 0;
-    const monthB = b.project.data.month ?? 0;
-    return monthB - monthA;
-  })
-  .slice(0, 2) // Max 2 projects
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 2)
   .map((p) => p.project);
 
-// Prepare data for ProjectCard
 const cardsData = await Promise.all(
-  similarProjects.map(async (p, index) => {
-    let optimizedCoverUrl = undefined;
-    if (p.data.cover) {
-      const isSvg = p.data.cover.src.endsWith('.svg');
-      if (isSvg) {
-        optimizedCoverUrl = p.data.cover.src;
-      } else {
-        try {
-          const optimizedImage = await getImage({ src: p.data.cover, width: 800, format: 'webp' });
-          optimizedCoverUrl = optimizedImage.src;
-        } catch (e) {
-          optimizedCoverUrl = p.data.cover.src;
-        }
-      }
-    }
-    
-    return {
-      title: p.data.title,
-      description: p.data.cardDescription ?? p.data.description,
-      tags: p.data.tags as Tag[],
-      slug: p.slug,
-      href: getProjectPath(p.slug.split('/')[1], lang),
-      coverUrl: optimizedCoverUrl,
-      repoUrl: p.data.repoPrivate ? undefined : p.data.repoUrl,
-      liveUrl: p.data.liveUrl,
-      year: p.data.year,
-      index,
-      lang,
-    };
-  })
+  similarProjects.map(async (project, index) => ({
+    ...(await toProjectCardItem(project, lang)),
+    index,
+    lang,
+  }))
 );
 ---
 

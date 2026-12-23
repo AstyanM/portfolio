@@ -6,6 +6,7 @@ tags: ["data-science", "web-app", "simulation"]
 cover: "../../../assets/images/projects/simulateur-parcoursup/cover.svg"
 lang: fr
 draft: false
+featured: true
 teamSize: 1
 year: 2025
 month: 10

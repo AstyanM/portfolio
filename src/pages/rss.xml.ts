@@ -1,20 +1,9 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
+import { getPublishedProjects } from '@/lib/projects';
 
 export async function GET(context: APIContext) {
-  const projects = (
-    await getCollection('projects', ({ data }) => {
-      return data.lang === 'en' && !data.draft;
-    })
-  ).sort((a, b) => {
-    const yearA = a.data.year ?? 0;
-    const yearB = b.data.year ?? 0;
-    if (yearA !== yearB) return yearB - yearA;
-    const monthA = a.data.month ?? 0;
-    const monthB = b.data.month ?? 0;
-    return monthB - monthA;
-  });
+  const projects = await getPublishedProjects('en');
 
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const siteUrl = new URL(import.meta.env.BASE_URL, context.site!).toString();
