@@ -30,21 +30,6 @@ export const ui = {
     'projects.readMore': 'Lire plus',
     'projects.filter.all': 'Tous',
 
-    // Tags
-    'tag.Deep Learning': 'Deep Learning',
-    'tag.NLP': 'NLP',
-    'tag.Traitement du Signal': 'Traitement du Signal',
-    'tag.Vision par Ordinateur': 'Vision par Ordinateur',
-    'tag.Simulation': 'Simulation',
-    'tag.Santé': 'Santé',
-    'tag.Web': 'Web',
-    'tag.Sécurité': 'Sécurité',
-    'tag.Hardware': 'Hardware',
-    'tag.Recherche': 'Recherche',
-    'tag.Embarqué': 'Embarqué',
-    'tag.Desktop': 'Desktop',
-    'tag.Data Science': 'Data Science',
-
     // Project detail
     'project.backToProjects': 'Retour aux projets',
     'project.liveDemo': 'Voir le projet',
@@ -81,7 +66,7 @@ export const ui = {
 
     // Projects (extended)
     'projects.otherTitle': 'Autres Projets',
-    'projects.noResults': 'Aucun projet avec ce tag.',
+    'projects.noResults': 'Aucun projet ne correspond à ces filtres.',
 
     // Tech Stack
     'techstack.title': 'Stack Technique',
@@ -99,17 +84,12 @@ export const ui = {
     'spotlight.btn': 'Voir le projet en détails',
 
     // Filters
-    'filters.allYears': 'Toutes les années',
+    'filters.allYears': 'Toutes',
     'filters.yearLabel': 'Période',
     'filters.tagsLabel': 'Tags',
     'filters.project': 'projet',
     'filters.projects': 'projets',
-    'filters.allTags': 'Tous les tags',
-    'filters.showMoreTags': 'Afficher tous les filtres',
-    'filters.showLessTags': 'Réduire',
-    'filters.techniques': 'Techniques',
-    'filters.domains': 'Domaines',
-    'filters.types': 'Type de réalisation',
+    'filters.reset': 'Réinitialiser',
 
     // CTA Card
     'cta.title': 'Découvrir tous mes projets',
@@ -156,21 +136,6 @@ export const ui = {
     'projects.readMore': 'Read more',
     'projects.filter.all': 'All',
 
-    // Tags
-    'tag.Deep Learning': 'Deep Learning',
-    'tag.NLP': 'NLP',
-    'tag.Traitement du Signal': 'Signal Processing',
-    'tag.Vision par Ordinateur': 'Computer Vision',
-    'tag.Simulation': 'Simulation',
-    'tag.Santé': 'Health',
-    'tag.Web': 'Web',
-    'tag.Sécurité': 'Security',
-    'tag.Hardware': 'Hardware',
-    'tag.Recherche': 'Research',
-    'tag.Embarqué': 'Embedded',
-    'tag.Desktop': 'Desktop',
-    'tag.Data Science': 'Data Science',
-
     // Project detail
     'project.backToProjects': 'Back to projects',
     'project.liveDemo': 'Live demo',
@@ -207,7 +172,7 @@ export const ui = {
 
     // Projects (extended)
     'projects.otherTitle': 'Other Projects',
-    'projects.noResults': 'No projects with this tag.',
+    'projects.noResults': 'No projects match these filters.',
 
     // Tech Stack
     'techstack.title': 'Tech Stack',
@@ -225,17 +190,12 @@ export const ui = {
     'spotlight.btn': 'View project details',
 
     // Filters
-    'filters.allYears': 'All years',
+    'filters.allYears': 'All',
     'filters.yearLabel': 'Period',
     'filters.tagsLabel': 'Tags',
     'filters.project': 'project',
     'filters.projects': 'projects',
-    'filters.allTags': 'All tags',
-    'filters.showMoreTags': 'Show all filters',
-    'filters.showLessTags': 'Show less',
-    'filters.techniques': 'Techniques',
-    'filters.domains': 'Domains',
-    'filters.types': 'Type',
+    'filters.reset': 'Reset',
 
     // CTA Card
     'cta.title': 'Discover all my projects',

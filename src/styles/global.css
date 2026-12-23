@@ -68,15 +68,26 @@
 }
 
 @layer components {
-  /* Tag badge styling */
+  /* Tag badge styling (Core Tech - accent) */
   .tag {
-    @apply inline-flex items-center px-4 py-1.5 rounded-full text-sm font-medium;
+    @apply inline-flex items-center px-3.5 py-1 rounded-full text-sm font-medium;
     @apply bg-accent/10 border border-transparent text-accent;
     @apply transition-all duration-200;
   }
 
   .tag:hover {
     @apply bg-accent text-white shadow-lg shadow-accent/25 -translate-y-0.5;
+  }
+
+  /* Secondary tag badge styling (Domain & Product - warm stone neutral) */
+  .tag-secondary {
+    @apply inline-flex items-center px-3.5 py-1 rounded-full text-sm font-medium;
+    @apply bg-background border border-border text-foreground-secondary;
+    @apply transition-all duration-200;
+  }
+
+  .tag-secondary:hover {
+    @apply border-accent/60 text-foreground -translate-y-0.5;
   }
 
   /* Prose styling for markdown content */

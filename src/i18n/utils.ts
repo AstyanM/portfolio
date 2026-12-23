@@ -1,4 +1,5 @@
 import { ui, defaultLang, type Lang } from './ui';
+import { getTagLabel, isValidTag } from '@/lib/tags';
 
 export function getLangFromUrl(url: URL): Lang {
   // Remove base path first
@@ -81,6 +82,8 @@ export function getAssetUrl(path: string): string {
 }
 
 export function translateTag(tag: string, lang: Lang): string {
-  const key = `tag.${tag}` as keyof (typeof ui)[typeof lang];
-  return ui[lang][key] || tag;
+  if (isValidTag(tag)) {
+    return getTagLabel(tag, lang);
+  }
+  return tag;
 }
