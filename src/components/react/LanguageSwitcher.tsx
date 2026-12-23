@@ -21,6 +21,11 @@ export default function LanguageSwitcher({ lang, currentPath }: LanguageSwitcher
     }
     const pathWithoutLocale = pathWithoutBase.replace(/^\/(fr|en)/, '');
 
+    // Avoid linking to non-existent localized 404 routes
+    if (/^\/404(\.html|\/)?$/.test(pathWithoutLocale)) {
+      return `${base}/${alternateLang}/`;
+    }
+
     // Handle projects/projets path difference based on TARGET language
     let newPath = pathWithoutLocale;
     // If going TO French (from EN), convert projects → projets

@@ -1,5 +1,6 @@
 ---
 // Redirect to default locale
+import { defaultLang } from '@/i18n/ui';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-return Astro.redirect(`${base}/fr`);
+return Astro.redirect(`${base}/${defaultLang}`);
 ---

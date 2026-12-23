@@ -59,9 +59,11 @@ const jsonLd = {
   ...(tags.length > 0 && { keywords: tags.join(', ') }),
 };
 
+const ogImage = cover && !cover.src.endsWith('.svg') ? cover.src : undefined;
+
 ---
 
-<BaseLayout title={`${title} | Astyan Martin`} description={description} jsonLd={jsonLd}>
+<BaseLayout title={`${title} | Astyan Martin`} description={description} image={ogImage} jsonLd={jsonLd}>
   <!-- Hero Section -->
   <div class="relative w-full bg-background-secondary/30 border-b border-border pt-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

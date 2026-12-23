@@ -19,11 +19,16 @@ const projectUrl = getProjectPath(projectSlug, lang);
 
 let coverUrl: string | undefined;
 if (data.cover) {
-  try {
-    const optimizedImage = await getImage({ src: data.cover, width: 800, format: 'webp' });
-    coverUrl = optimizedImage.src;
-  } catch {
+  const isSvg = data.cover.src.endsWith('.svg');
+  if (isSvg) {
     coverUrl = data.cover.src;
+  } else {
+    try {
+      const optimizedImage = await getImage({ src: data.cover, width: 800, format: 'webp' });
+      coverUrl = optimizedImage.src;
+    } catch {
+      coverUrl = data.cover.src;
+    }
   }
 }
 ---
