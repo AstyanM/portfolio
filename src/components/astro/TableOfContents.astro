@@ -1,0 +1,171 @@
+---
+import { useTranslations } from '@/i18n/utils';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<details
+  id="project-toc"
+  data-lang={lang}
+  class="group mb-8 border border-border border-l-2 border-l-accent rounded-lg bg-background-secondary/50 hidden"
+>
+  <summary
+    class="list-none cursor-pointer w-full flex items-center justify-between px-4 py-3 text-left hover:bg-background-secondary/80 transition-colors rounded-lg select-none"
+  >
+    <span class="flex items-center gap-2 font-medium text-foreground">
+      <svg class="w-4 h-4 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="8" y1="6" x2="21" y2="6" />
+        <line x1="8" y1="12" x2="21" y2="12" />
+        <line x1="8" y1="18" x2="21" y2="18" />
+        <line x1="3" y1="6" x2="3.01" y2="6" />
+        <line x1="3" y1="12" x2="3.01" y2="12" />
+        <line x1="3" y1="18" x2="3.01" y2="18" />
+      </svg>
+      {t('toc.title')}
+    </span>
+    <svg
+      class="w-4 h-4 text-foreground-secondary transition-transform duration-200 group-open:rotate-180"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  </summary>
+
+  <nav aria-label={t('toc.title')}>
+    <ul id="project-toc-list" class="px-4 pb-4 space-y-1"></ul>
+  </nav>
+</details>
+
+<script>
+  let tocObserver: IntersectionObserver | null = null;
+
+  function initTableOfContents() {
+    tocObserver?.disconnect();
+    tocObserver = null;
+
+    const container = document.getElementById('project-toc');
+    const list = document.getElementById('project-toc-list');
+    const article = document.querySelector('article .prose');
+    if (!container || !list || !article) return;
+
+    const lang = container.dataset.lang === 'fr' ? 'fr' : 'en';
+    const items: { id: string; text: string; level: number }[] = [];
+
+    article.querySelectorAll<HTMLElement>('h2, h3').forEach((el, index) => {
+      const text = (el.textContent || '').trim();
+      if (!text || text.toLowerCase().includes('sommaire') || text.toLowerCase().includes('table of contents')) {
+        return;
+      }
+
+      if (!el.id) {
+        const slug = text
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .replace(/\s+/g, '-')
+          .replace(/-+/g, '-')
+          .trim();
+        el.id = slug || `heading-${index}`;
+      }
+
+      items.push({ id: el.id, text, level: el.tagName === 'H2' ? 2 : 3 });
+    });
+
+    const conclusion = document.getElementById('conclusion');
+    if (conclusion) {
+      items.push({
+        id: 'conclusion',
+        text: conclusion.textContent?.trim() || 'Conclusion',
+        level: 2,
+      });
+    }
+
+    const appendix = document.getElementById('appendix');
+    if (appendix) {
+      items.push({
+        id: 'appendix',
+        text: appendix.textContent?.trim() || (lang === 'fr' ? 'Annexes' : 'Appendices'),
+        level: 2,
+      });
+    }
+
+    if (items.length === 0) {
+      container.classList.add('hidden');
+      return;
+    }
+
+    list.innerHTML = '';
+    const linkMap = new Map<string, HTMLAnchorElement>();
+
+    items.forEach((item) => {
+      const li = document.createElement('li');
+      if (item.level === 3) {
+        li.style.paddingLeft = '1rem';
+      }
+
+      const a = document.createElement('a');
+      a.href = `#${item.id}`;
+      a.textContent = item.text;
+      a.className = [
+        'block w-full py-1.5 px-2 rounded transition-colors text-foreground-secondary hover:text-foreground hover:bg-background-secondary',
+        item.level === 3 ? 'text-xs' : 'text-sm',
+      ].join(' ');
+
+      li.appendChild(a);
+      list.appendChild(li);
+      linkMap.set(item.id, a);
+    });
+
+    container.classList.remove('hidden');
+
+    let activeId = '';
+    const setActive = (id: string) => {
+      if (activeId === id) return;
+      if (activeId) {
+        const prev = linkMap.get(activeId);
+        prev?.classList.remove('text-accent', 'bg-accent/10', 'font-medium');
+        prev?.classList.add('text-foreground-secondary');
+      }
+      activeId = id;
+      const next = linkMap.get(id);
+      next?.classList.add('text-accent', 'bg-accent/10', 'font-medium');
+      next?.classList.remove('text-foreground-secondary');
+    };
+
+    tocObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -80% 0px' }
+    );
+
+    items.forEach(({ id }) => {
+      const target = document.getElementById(id);
+      if (target) tocObserver?.observe(target);
+    });
+  }
+
+  document.addEventListener('astro:page-load', initTableOfContents);
+  document.addEventListener('astro:before-swap', () => {
+    tocObserver?.disconnect();
+    tocObserver = null;
+  });
+</script>
