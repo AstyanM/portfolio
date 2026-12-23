@@ -1,5 +1,5 @@
 ---
-import { Mail, Download } from 'lucide-react';
+import { Mail, Download, FileText, Copy, Check } from 'lucide-react';
 import { useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
 import { PROFILE } from '@/data/profile';
@@ -27,23 +27,49 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <div class="flex flex-col items-center gap-8">
       <!-- CTAs -->
-      <div class="flex flex-col sm:flex-row items-center gap-4 stagger-item">
+      <div class="flex flex-wrap items-center justify-center gap-3 stagger-item">
         <a
           href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(t('contact.emailSubject'))}`}
-          class="contact-icon-mail inline-flex items-center gap-3 px-8 py-4 bg-accent text-white rounded-xl hover:bg-accent-hover transition-all duration-300 font-medium text-lg shadow-lg hover:scale-105 hover:shadow-xl"
+          class="contact-icon-mail inline-flex items-center gap-3 px-7 py-3.5 bg-accent text-white rounded-xl hover:bg-accent-hover transition-all duration-300 font-medium text-base md:text-lg shadow-lg hover:scale-105 hover:shadow-xl"
         >
           <Mail className="w-5 h-5" />
           {t('contact.cta')}
         </a>
 
-        <a
-          href={`${base}/cv-${lang}.pdf`}
-          download
-          class="inline-flex items-center gap-3 px-8 py-4 rounded-xl border border-border bg-background hover:border-accent/50 hover:bg-accent/5 transition-all duration-300 font-medium text-lg group"
+        <button
+          type="button"
+          data-copy-email={PROFILE.email}
+          data-label-default={t('contact.copyEmail')}
+          data-label-copied={t('contact.emailCopied')}
+          class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl border border-border bg-background hover:border-accent/50 hover:bg-accent/5 transition-all duration-300 font-medium text-base md:text-lg text-foreground-secondary hover:text-foreground cursor-pointer"
+          aria-label={t('contact.copyEmail')}
+          title={PROFILE.email}
         >
-          <Download className="w-5 h-5 text-foreground-secondary group-hover:text-foreground transition-colors" />
-          <span class="text-foreground-secondary group-hover:text-foreground transition-colors">{t('contact.downloadCv')}</span>
-        </a>
+          <Copy className="w-4 h-4 copy-icon-default" />
+          <Check className="w-4 h-4 copy-icon-done hidden text-emerald-500" />
+          <span class="copy-email-label">{t('contact.copyEmail')}</span>
+        </button>
+
+        <div class="inline-flex items-stretch rounded-xl border border-border bg-background overflow-hidden hover:border-accent/50 transition-all duration-300">
+          <a
+            href={`${base}/cv-${lang}.pdf`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 px-5 py-3.5 hover:bg-accent/5 transition-colors font-medium text-base md:text-lg text-foreground-secondary hover:text-foreground"
+          >
+            <FileText className="w-5 h-5" />
+            <span>{t('contact.viewCv')}</span>
+          </a>
+          <a
+            href={`${base}/cv-${lang}.pdf`}
+            download
+            class="inline-flex items-center justify-center px-3.5 border-l border-border hover:bg-accent/5 text-foreground-secondary hover:text-accent transition-colors"
+            title={t('contact.downloadCv')}
+            aria-label={t('contact.downloadCv')}
+          >
+            <Download className="w-4 h-4" />
+          </a>
+        </div>
       </div>
 
       <!-- Divider -->
@@ -84,3 +110,49 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
   </div>
 </section>
+
+<script>
+  function setupCopyEmail() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
+    buttons.forEach((btn) => {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = 'true';
+
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.copyEmail || '';
+        const defaultLabel = btn.dataset.labelDefault || 'Copy email';
+        const copiedLabel = btn.dataset.labelCopied || 'Copied!';
+        const labelEl = btn.querySelector('.copy-email-label');
+        const defaultIcon = btn.querySelector('.copy-icon-default');
+        const doneIcon = btn.querySelector('.copy-icon-done');
+
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch {
+          const input = document.createElement('textarea');
+          input.value = email;
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+        }
+
+        if (labelEl) labelEl.textContent = copiedLabel;
+        defaultIcon?.classList.add('hidden');
+        doneIcon?.classList.remove('hidden');
+        btn.classList.add('border-emerald-500/50', 'text-emerald-600', 'dark:text-emerald-400');
+
+        setTimeout(() => {
+          if (labelEl) labelEl.textContent = defaultLabel;
+          defaultIcon?.classList.remove('hidden');
+          doneIcon?.classList.add('hidden');
+          btn.classList.remove('border-emerald-500/50', 'text-emerald-600', 'dark:text-emerald-400');
+        }, 2000);
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupCopyEmail);
+</script>
