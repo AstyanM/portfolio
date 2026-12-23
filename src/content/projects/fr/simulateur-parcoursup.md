@@ -274,7 +274,7 @@ Si `concours = 1`, une pondération **post-dossier** est appliquée à partir d�
 
 - **Framework** : FastAPI (`main.py`)
   Config via `core/config.py`, middlewares (CORS, `UserIdMiddleware`), dépendances `core/deps.py`.
-- **Infrastructure de Recherche** : Intégration de **Typesense**, un moteur de recherche tolérant aux fautes de frappe et rapide, pour l'indexation et l'interrogation instantanée des formations et établissements.
+- **Infrastructure de Recherche** : Intégration de **Typesense**, un moteur de recherche tolérant aux fautes de frappe et rapide, pour l'indexation et l'interrogation instantanée des formations et établissements.
 - **Routeurs** :
   - `routers/simulate.py` : API de simulation (modèle `Profil`, appel `compute_admission`).
   - `routers/formations.py` : recherche & stats formations (BM25, filtres géo, distributions).
@@ -292,16 +292,16 @@ Figure 2 : Documentation des endpoints de l’API
 
 - **Mailing** : `/share/simulation` → rendu HTML via `_render_motive_body_html`, envoi via Brevo (clés dans `.env.local` : `BREVO_API_KEY`, `BREVO_EMAIL_SENDER`).
 - **Lettre de motivation** : `/motive/generate` (génération), `/motive/email` (envoi).
-- **Moteur de Recherche** : Migration vers **Typesense** permettant la gestion des synonymes, la tolérance aux fautes de frappe et un tri pertinent des résultats.
+- **Moteur de Recherche** : Migration vers **Typesense** permettant la gestion des synonymes, la tolérance aux fautes de frappe et un tri pertinent des résultats.
 - **Filtrage académique** : `frontend/constants/acad_map.json` (département → académie/territoire).
 
 ## 7. Architecture frontend
 
 - **Stack** : React (Vite). Entrée `main.jsx`, app `App.jsx`.
-- **Fonctionnalités avancées** :
-  - **Thématisation dynamique** : Système intelligent détectant l'URL d'origine pour adapter automatiquement le **branding** (logo, palette de couleurs, liens) et permettre un déploiement multi-site en marque blanche.
-  - **Partage et profils publics** : Création de pages de profil publiques accessibles via URL unique, permettant aux vendeurs d’accéder facilement aux simulations et listes de vœux des élèves.
-  - **Comparateur de formations** : Outil interactif permettant de comparer côte à côte plusieurs formations sur des critères clés (sélectivité, débouchés, attendus).
+- **Fonctionnalités avancées** :
+  - **Thématisation dynamique** : Système intelligent détectant l'URL d'origine pour adapter automatiquement le **branding** (logo, palette de couleurs, liens) et permettre un déploiement multi-site en marque blanche.
+  - **Partage et profils publics** : Création de pages de profil publiques accessibles via URL unique, permettant aux vendeurs d’accéder facilement aux simulations et listes de vœux des élèves.
+  - **Comparateur de formations** : Outil interactif permettant de comparer côte à côte plusieurs formations sur des critères clés (sélectivité, débouchés, attendus).
 
 ![Figure 3 : Fiche profil accessible](../../../assets/images/projects/simulateur-parcoursup/screencapture-simulateur-med-hermione-co-info-profil-1de629dabe09aeb6aef9a135c7706444-2025-12-29-15_30_17.png)
 
@@ -327,7 +327,7 @@ Figure 5 : Interface graphique de la page de recherche
 
 ### a) Hébergement Railway
 
-Hébergement complet du backend et frontend avec une base de données **PostgreSQL** connectés et instance **Typesense** (Docker).
+Hébergement complet du backend et frontend avec une base de données **PostgreSQL** connectée et une instance **Typesense** (Docker).
 
 ![Figure 6 : Infrastructure Railway](../../../assets/images/projects/simulateur-parcoursup/image-1.png)
 
@@ -335,9 +335,9 @@ Figure 6 : Infrastructure Railway
 
 ### b) Automatisation n8n
 
-- **Déclencheur** : Planifié (Schedule Trigger) pour une exécution périodique.
-- **Processus** : Synchronisation quotidienne des données (Profils et Vœux) depuis la base de données vers des Google Sheets segmentés par client.
-- **Finalité** : Alimentation automatique des données de suivi et déclenchement de sous-workflows pour la mise à jour des tableaux de bord (Dashboards).
+- **Déclencheur** : Planifié (Schedule Trigger) pour une exécution périodique.
+- **Processus** : Synchronisation quotidienne des données (Profils et Vœux) depuis la base de données vers des Google Sheets segmentés par client.
+- **Finalité** : Alimentation automatique des données de suivi et déclenchement de sous-workflows pour la mise à jour des tableaux de bord (Dashboards).
 
 ![Figure 7 : Workflow automatisation n8n](../../../assets/images/projects/simulateur-parcoursup/image-2.png)
 
