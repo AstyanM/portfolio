@@ -24,17 +24,19 @@ Astro 5 portfolio website with bilingual support (English/French), hosted on Git
 - **Project routes differ by locale**: `/fr/projets/[slug]` vs `/en/projects/[slug]`
 
 ### Content System
-- **Project content**: `src/content/projects/{fr|en}/*.md` - Markdown files with frontmatter (12 bilingual pairs)
+- **Project content**: `src/content/projects/{fr|en}/*.md` - Markdown files with frontmatter (17 bilingual pairs, 13 published)
 - **Content schema**: [src/content/config.ts](src/content/config.ts) - Zod validation:
   - Required: `title`
-  - Optional: `description`, `cardDescription` (short text for project cards, falls back to `description`), `date`, `tags` (from consts.ts), `cover`, `lang` (default `fr`), `draft` (default `false`), `liveUrl`, `repoUrl`, `repoPrivate` (default `false`), `teamSize` (positive int), `year` (2000-2100), `conclusion`, `impact`
+  - Optional: `description`, `cardDescription` (short text for project cards, falls back to `description`), `date`, `tags` (from `src/lib/tags.ts`), `cover`, `lang` (default `fr`), `draft` (default `false`), `liveUrl`, `repoUrl`, `repoPrivate` (default `false`), `teamSize` (positive int), `year` (2000-2100), `month` (1-12), `summary`, `conclusion`, `impact`
   - `impact` array: Objects with `value` (string, e.g. "95%") and `label` (string, e.g. "Accuracy") for Results & Impact metrics
   - `appendix` object: `structure` (description + tree), `sources` (bibliography entries), `documents` (downloadable files with type pdf|zip|doc|other)
-- **Available tags**: Defined in [src/consts.ts](src/consts.ts) - Must use these exact values: `Deep Learning`, `NLP`, `Traitement du Signal`, `Vision par Ordinateur`, `Simulation`, `Santé`, `Web`, `Sécurité`, `Hardware`, `Recherche`, `Embarqué`, `Desktop`, `Data Science`
+- **Available tags**: Defined centrally in [src/lib/tags.ts](src/lib/tags.ts) (re-exported by [src/consts.ts](src/consts.ts)) across 2 axes:
+  - Core Tech (`tech`): `llm-nlp`, `deep-learning`, `data-science`, `signal-hardware`, `simulation`
+  - Domain & Product (`context`): `web-app`, `recherche`, `sante`, `securite`
 
 ### Component Organization
 - **Astro components**: `src/components/astro/` - Server-rendered (Appendix, BaseHead, Conclusion, Contact, Footer, HeroBackground, Impact, ProjectSpotlight, SimilarProjects, TechStack, Timeline)
-- **React components**: `src/components/react/` - Interactive with `client:*` directives (Header, ThemeToggle, LanguageSwitcher, Lightbox, ProjectCard, ProjectCtaCard, ProjectFilters, ProjectGrid, ProjectsPageClient, ProjectsTimeline, ReadingProgress, TableOfContents, TagFilter, TagFilterEnhanced, Typewriter)
+- **React components**: `src/components/react/` - Interactive with `client:*` directives (Header, ThemeToggle, LanguageSwitcher, Lightbox, ProjectCard, ProjectCtaCard, ProjectFilters, ProjectGrid, ProjectsPageClient, ProjectsTimeline, ReadingProgress, TableOfContents, Typewriter)
 - **Layouts**: `src/layouts/` - BaseLayout wraps all pages (with ViewTransitions), ProjectLayout for project detail pages (includes TOC, reading progress, lightbox, conclusion, appendix, similar projects)
 
 ### Pages
@@ -85,7 +87,7 @@ Astro 5 portfolio website with bilingual support (English/French), hosted on Git
 ## Adding a New Project
 
 1. Create markdown file in both `src/content/projects/fr/` and `src/content/projects/en/` with same filename
-2. Add frontmatter with required `title`, and optional fields (`description`, `cardDescription`, `date`, `lang`, `tags` from consts.ts, `cover`, `liveUrl`, `repoUrl`, `repoPrivate`, `teamSize`, `year`, `conclusion`, `impact`, `appendix`)
+2. Add frontmatter with required `title`, and optional fields (`description`, `cardDescription`, `date`, `lang`, `tags` from `src/lib/tags.ts`, `cover`, `liveUrl`, `repoUrl`, `repoPrivate`, `teamSize`, `year`, `month`, `summary`, `conclusion`, `impact`, `appendix`)
 3. Place project images in `src/assets/images/projects/{slug}/`
 4. Reference images in markdown with relative paths: `![alt](../../../assets/images/projects/{slug}/image.png)`
 5. For SVGs or videos, place them in `public/images/projects/{slug}/` and use absolute paths: `![alt](/images/projects/{slug}/image.svg)`

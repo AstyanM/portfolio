@@ -97,6 +97,8 @@ npm run preview    # Preview production build locally
     ├── layouts/
     │   ├── BaseLayout.astro     # Main layout with View Transitions
     │   └── ProjectLayout.astro  # Project detail layout
+    ├── lib/
+    │   └── tags.ts              # 2-axis tag taxonomy, labels & helpers
     ├── pages/
     │   ├── en/                  # English routes (/en, /en/projects/...)
     │   ├── fr/                  # French routes (/fr, /fr/projets/...)
@@ -122,7 +124,7 @@ description: "Full project description"
 cardDescription: "Short one-liner for project cards"
 year: 2026
 month: 12
-tags: ["Deep Learning", "NLP"]  # exact values from src/consts.ts
+tags: ["llm-nlp", "web-app"]    # exact IDs from src/lib/tags.ts
 cover: "../../../assets/images/projects/{slug}/cover.svg"
 teamSize: 2
 liveUrl: "https://example.com"
