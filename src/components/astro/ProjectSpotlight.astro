@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Star } from 'lucide-react';
+import { ArrowRight, ExternalLink, Star } from 'lucide-react';
 import { getProjectPath, useTranslations } from '@/i18n/utils';
 import { getTagClass, getTagLabel } from '@/lib/tags';
 import {
@@ -46,7 +46,7 @@ const coverUrl = await resolveCoverUrl(data.cover);
         </p>
 
         <!-- Tags & CTA: hidden on mobile, shown on desktop -->
-        <div class="hidden lg:flex flex-wrap gap-2 mb-8 stagger-item">
+        <div class="hidden lg:flex flex-wrap gap-2 mb-6 stagger-item">
           {data.tags.slice(0, 4).map(tag => (
             <span class={getTagClass(tag)}>
               {getTagLabel(tag, lang as Lang)}
@@ -54,7 +54,26 @@ const coverUrl = await resolveCoverUrl(data.cover);
           ))}
         </div>
 
-
+        <div class="hidden lg:flex flex-wrap items-center gap-3 stagger-item">
+          <a
+            href={projectUrl}
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-background rounded-xl hover:bg-accent hover:text-white hover:scale-105 transition-all duration-300 font-medium shadow-md"
+          >
+            {t('spotlight.btn')}
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          {data.liveUrl && (
+            <a
+              href={data.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border bg-background text-foreground-secondary hover:border-accent hover:text-accent transition-all duration-300 font-medium"
+            >
+              <ExternalLink className="w-4 h-4" />
+              {t('project.liveDemo')}
+            </a>
+          )}
+        </div>
       </div>
 
       <!-- Image Side -->
@@ -116,12 +135,33 @@ const coverUrl = await resolveCoverUrl(data.cover);
 
       <!-- Tags & CTA: mobile only, after image -->
       <div class="lg:hidden">
-        <div class="flex flex-wrap gap-2 mb-8">
+        <div class="flex flex-wrap gap-2 mb-6">
           {data.tags.slice(0, 4).map(tag => (
             <span class={getTagClass(tag)}>
               {getTagLabel(tag, lang as Lang)}
             </span>
           ))}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href={projectUrl}
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-background rounded-xl hover:bg-accent hover:text-white transition-all duration-300 font-medium shadow-md"
+          >
+            {t('spotlight.btn')}
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          {data.liveUrl && (
+            <a
+              href={data.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border bg-background text-foreground-secondary hover:border-accent hover:text-accent transition-all duration-300 font-medium"
+            >
+              <ExternalLink className="w-4 h-4" />
+              {t('project.liveDemo')}
+            </a>
+          )}
         </div>
       </div>
     </div>

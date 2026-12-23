@@ -16,11 +16,12 @@ export const ui = {
     'nav.contact': 'Contact',
 
     // Hero
-    'hero.greeting': 'Bienvenue !',
+    'hero.greeting': 'Centrale Lille · IA & science des données',
     'hero.title': 'Astyan Martin',
     'hero.subtitle':
-      "Étudiant en ingénierie, passionné par l'IA, les algorithmes et la conception matérielle.",
+      "Élève-ingénieur à Centrale Lille, spécialisé en IA, algorithmes et conception matérielle.",
     'hero.cta': 'Découvrir mes projets',
+    'hero.cvCta': 'Voir mon CV',
 
     // Projects
     'projects.title': 'Mes Projets',
@@ -37,12 +38,16 @@ export const ui = {
     'project.privateRepo': 'Dépôt privé',
     'project.impact': 'Résultats & Impact',
     'project.summary.label': 'En résumé',
+    'project.readingTime': 'min de lecture',
 
     // Contact
     'contact.title': 'Me Contacter',
     'contact.subtitle': 'Intéressé par mon profil ou envie de discuter d\'un projet ?',
     'contact.cta': 'Envoyer un email',
+    'contact.copyEmail': "Copier l'email",
+    'contact.emailCopied': 'Email copié !',
     'contact.or': 'ou retrouvez-moi sur',
+    'contact.viewCv': 'Voir mon CV',
     'contact.downloadCv': 'Télécharger mon CV',
     'contact.availability': 'Ouvert aux opportunités professionnelles',
     'contact.emailSubject': 'Contact depuis votre portfolio',
@@ -62,7 +67,7 @@ export const ui = {
     'similar.titleSingular': 'Ce projet pourrait vous intéresser',
 
     // Hero (extended)
-    'hero.description': "Étudiant en ingénierie, curieux et passionné par de nombreux domaines techniques. Ce portfolio regroupe mes projets les plus significatifs, mêlant exploration de l'IA, algorithmes et conception matérielle.",
+    'hero.description': "Élève-ingénieur à Centrale Lille, spécialisé en intelligence artificielle et science des données. Ce portfolio rassemble mes projets les plus significatifs, de la modélisation IA à la conception matérielle.",
 
     // Projects (extended)
     'projects.otherTitle': 'Autres Projets',
@@ -122,11 +127,12 @@ export const ui = {
     'nav.contact': 'Contact',
 
     // Hero
-    'hero.greeting': 'Welcome!',
+    'hero.greeting': 'Centrale Lille · AI & Data Science',
     'hero.title': 'Astyan Martin',
     'hero.subtitle':
-      'Engineering student, passionate about AI, algorithms and hardware design.',
+      'Engineering student at Centrale Lille, focused on AI, algorithms and hardware design.',
     'hero.cta': 'Discover my projects',
+    'hero.cvCta': 'View my Resume',
 
     // Projects
     'projects.title': 'My Projects',
@@ -143,12 +149,16 @@ export const ui = {
     'project.privateRepo': 'Private repository',
     'project.impact': 'Results & Impact',
     'project.summary.label': 'In a nutshell',
+    'project.readingTime': 'min read',
 
     // Contact
     'contact.title': 'Get in Touch',
     'contact.subtitle': 'Interested in my profile or want to discuss a project?',
     'contact.cta': 'Send an email',
+    'contact.copyEmail': 'Copy email',
+    'contact.emailCopied': 'Email copied!',
     'contact.or': 'or find me on',
+    'contact.viewCv': 'View my Resume',
     'contact.downloadCv': 'Download my Resume',
     'contact.availability': 'Open to professional opportunities',
     'contact.emailSubject': 'Contact from your portfolio',
@@ -168,7 +178,7 @@ export const ui = {
     'similar.titleSingular': 'This project might interest you',
 
     // Hero (extended)
-    'hero.description': 'Engineering student, curious and passionate about many technical fields. This portfolio showcases my most significant projects, blending AI exploration, algorithms and hardware design.',
+    'hero.description': 'Engineering student at Centrale Lille, specializing in artificial intelligence and data science. This portfolio showcases my most significant projects, from AI modeling to hardware design.',
 
     // Projects (extended)
     'projects.otherTitle': 'Other Projects',
