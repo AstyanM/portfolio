@@ -1,0 +1,137 @@
+<svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .bg-l{fill:rgb(252,250,247)}.bg-d{fill:rgb(12,10,9);opacity:0}
+    .ss{stroke:#78716c}.fs{fill:#78716c}
+    .sa{stroke:#d97706}.fa{fill:#d97706}
+    @media(prefers-color-scheme:dark){
+      .bg-l{opacity:0}.bg-d{opacity:1}
+      .sa{stroke:#f59e0b}.fa{fill:#f59e0b}
+    }
+  </style>
+  <rect class="bg-l" width="640" height="360" rx="12"/>
+  <rect class="bg-d" width="640" height="360" rx="12"/>
+  <defs>
+    <linearGradient id="amber-diag" x1="64" y1="87" x2="250" y2="273" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="amber-h" x1="348" y1="180" x2="532" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="amber-back" x1="500" y1="322" x2="157" y2="322" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left: 6x6 Lower-Triangular Causal Attention Matrix -->
+  <rect x="52" y="75" width="210" height="210" rx="10" class="ss" stroke-width="1.2" opacity="0.22"/>
+
+  <!-- Row 0 (j=0 filled, j=1..5 masked) -->
+  <rect x="64"  y="87" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.90"/>
+  <rect x="96"  y="87" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.22"/>
+  <rect x="128" y="87" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.20"/>
+  <rect x="160" y="87" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.18"/>
+  <rect x="192" y="87" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.16"/>
+  <rect x="224" y="87" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.14"/>
+
+  <!-- Row 1 (j=0..1 filled, j=2..5 masked) -->
+  <rect x="64"  y="119" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.58"/>
+  <rect x="96"  y="119" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.88"/>
+  <rect x="128" y="119" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.22"/>
+  <rect x="160" y="119" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.20"/>
+  <rect x="192" y="119" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.18"/>
+  <rect x="224" y="119" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.16"/>
+
+  <!-- Row 2 (j=0..2 filled, j=3..5 masked) -->
+  <rect x="64"  y="151" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.42"/>
+  <rect x="96"  y="151" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.65"/>
+  <rect x="128" y="151" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.90"/>
+  <rect x="160" y="151" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.22"/>
+  <rect x="192" y="151" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.20"/>
+  <rect x="224" y="151" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.18"/>
+
+  <!-- Row 3 (j=0..3 filled, j=4..5 masked) -->
+  <rect x="64"  y="183" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.34"/>
+  <rect x="96"  y="183" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.50"/>
+  <rect x="128" y="183" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.72"/>
+  <rect x="160" y="183" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.92"/>
+  <rect x="192" y="183" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.22"/>
+  <rect x="224" y="183" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.20"/>
+
+  <!-- Row 4 (j=0..4 filled, j=5 masked) -->
+  <rect x="64"  y="215" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.28"/>
+  <rect x="96"  y="215" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.44"/>
+  <rect x="128" y="215" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.56"/>
+  <rect x="160" y="215" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.74"/>
+  <rect x="192" y="215" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.92"/>
+  <rect x="224" y="215" width="26" height="26" rx="4" class="ss" stroke-width="1" opacity="0.22"/>
+
+  <!-- Row 5 (j=0..5 filled) -->
+  <rect x="64"  y="247" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.25"/>
+  <rect x="96"  y="247" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.38"/>
+  <rect x="128" y="247" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.52"/>
+  <rect x="160" y="247" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.64"/>
+  <rect x="192" y="247" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.78"/>
+  <rect x="224" y="247" width="26" height="26" rx="4" fill="url(#amber-diag)" opacity="0.95"/>
+
+  <!-- Forward connector from causal matrix to Transformer stack -->
+  <line x1="274" y1="180" x2="334" y2="180" class="sa" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M326 173 L337 180 L326 187" class="sa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+  <circle cx="274" cy="180" r="3.5" class="fa" opacity="0.85"/>
+
+  <!-- Right: Stack of 4 Pre-Norm Transformer Blocks -->
+  <!-- Spine connecting blocks -->
+  <line x1="440" y1="54" x2="440" y2="302" class="ss" stroke-width="1.8" opacity="0.35"/>
+
+  <!-- Block 1 (top) -->
+  <rect x="348" y="64" width="184" height="44" rx="8" fill="#d97706" opacity="0.14"/>
+  <rect x="348" y="64" width="184" height="44" rx="8" class="sa" stroke-width="1.4" opacity="0.55"/>
+  <rect x="358" y="74" width="12" height="24" rx="3" class="fs" opacity="0.45"/>
+  <rect x="378" y="74" width="68" height="24" rx="4" fill="url(#amber-h)" opacity="0.62"/>
+  <rect x="454" y="74" width="68" height="24" rx="4" fill="url(#amber-h)" opacity="0.35"/>
+
+  <!-- Block 2 -->
+  <rect x="348" y="126" width="184" height="44" rx="8" fill="#d97706" opacity="0.18"/>
+  <rect x="348" y="126" width="184" height="44" rx="8" class="sa" stroke-width="1.4" opacity="0.65"/>
+  <rect x="358" y="136" width="12" height="24" rx="3" class="fs" opacity="0.45"/>
+  <rect x="378" y="136" width="68" height="24" rx="4" fill="url(#amber-h)" opacity="0.72"/>
+  <rect x="454" y="136" width="68" height="24" rx="4" fill="url(#amber-h)" opacity="0.42"/>
+
+  <!-- Block 3 -->
+  <rect x="348" y="188" width="184" height="44" rx="8" fill="#d97706" opacity="0.22"/>
+  <rect x="348" y="188" width="184" height="44" rx="8" class="sa" stroke-width="1.5" opacity="0.75"/>
+  <rect x="358" y="198" width="12" height="24" rx="3" class="fs" opacity="0.45"/>
+  <rect x="378" y="198" width="68" height="24" rx="4" fill="url(#amber-h)" opacity="0.80"/>
+  <rect x="454" y="198" width="68" height="24" rx="4" fill="url(#amber-h)" opacity="0.50"/>
+
+  <!-- Block 4 (bottom) -->
+  <rect x="348" y="250" width="184" height="44" rx="8" fill="#d97706" opacity="0.26"/>
+  <rect x="348" y="250" width="184" height="44" rx="8" class="sa" stroke-width="1.6" opacity="0.85"/>
+  <rect x="358" y="260" width="12" height="24" rx="3" class="fs" opacity="0.45"/>
+  <rect x="378" y="260" width="68" height="24" rx="4" fill="url(#amber-h)" opacity="0.88"/>
+  <rect x="454" y="260" width="68" height="24" rx="4" fill="url(#amber-h)" opacity="0.58"/>
+
+  <!-- Curved Residual Skip Connections on right side of blocks -->
+  <path d="M532 86 C564 86 564 117 532 117 L446 117" class="ss" stroke-width="1.6" stroke-linecap="round" opacity="0.50"/>
+  <path d="M532 148 C564 148 564 179 532 179 L446 179" class="ss" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+  <path d="M532 210 C564 210 564 241 532 241 L446 241" class="ss" stroke-width="1.6" stroke-linecap="round" opacity="0.60"/>
+  <path d="M532 272 C564 272 564 303 532 303 L446 303" class="sa" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Residual Addition Nodes -->
+  <circle cx="440" cy="117" r="4.5" fill="#fbbf24" opacity="0.85"/>
+  <circle cx="440" cy="179" r="4.5" fill="#fbbf24" opacity="0.85"/>
+  <circle cx="440" cy="241" r="4.5" fill="#fbbf24" opacity="0.85"/>
+  <circle cx="440" cy="303" r="5" class="fa" opacity="0.95"/>
+
+  <!-- Manual Backpropagation & AdamW Dashed Return Path -->
+  <path d="M440 308 L440 326 Q440 334 430 334 L167 334 Q157 334 157 324 L157 296"
+        stroke="url(#amber-back)" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.85"/>
+  <path d="M150 305 L157 294 L164 305" class="sa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+
+  <!-- Subtle top forward arc -->
+  <path d="M157 75 L157 46 Q157 36 167 36 L430 36 Q440 36 440 46 L440 58"
+        class="ss" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+  <path d="M435 52 L440 60 L445 52" class="ss" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+</svg>
