@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, description, tags, cover, liveUrl, repoUrl, repoPrivate, teamSize, year, month, context, conclusion, appendix, summary } = project.data;
+const { title, description, tags, liveUrl, repoUrl, repoPrivate, teamSize, year, month, context, conclusion, appendix, summary } = project.data;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const projectsPath = getProjectsPath(lang);
