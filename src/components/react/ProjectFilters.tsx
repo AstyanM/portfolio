@@ -1,345 +1,178 @@
-import { Calendar, Filter } from 'lucide-react';
-import type { Tag } from '@/consts';
+import { Calendar, Filter, RotateCcw } from 'lucide-react';
+import {
+  TAG_GROUPS,
+  getTagLabel,
+  type Tag,
+  type TagGroup,
+} from '@/lib/tags';
 import { ui } from '@/i18n/ui';
 
-interface YearCount {
+export interface YearCount {
   year: number;
   count: number;
 }
 
 interface ProjectFiltersProps {
-  // Year filter
   years: YearCount[];
   selectedYear: number | null;
   onSelectYear: (year: number | null) => void;
-
-  // Tag filter
-  tags: readonly Tag[];
   selectedTags: Tag[];
   onSelectTags: (tags: Tag[]) => void;
-
+  onReset: () => void;
   lang: 'fr' | 'en';
   tagCounts: Record<Tag, number>;
+  filteredCount: number;
   totalCount: number;
 }
 
-// Catégorisation des tags
-const tagCategories = {
-  techniques: ['Deep Learning', 'NLP', 'Traitement du Signal', 'Vision par Ordinateur', 'Simulation'] as const,
-  domains: ['Santé', 'Web', 'Sécurité'] as const,
-  types: ['Hardware', 'Recherche', 'Embarqué', 'Desktop', 'Data Science'] as const,
-};
-
+const GROUP_ORDER: TagGroup[] = ['tech', 'context'];
 
 export default function ProjectFilters({
   years,
   selectedYear,
   onSelectYear,
-  tags,
   selectedTags,
   onSelectTags,
+  onReset,
   lang,
   tagCounts,
+  filteredCount,
   totalCount,
 }: ProjectFiltersProps) {
   const t = ui[lang];
-
-  const translateTag = (tag: Tag): string => {
-    const key = `tag.${tag}` as keyof typeof t;
-    return t[key] || tag;
-  };
-
-  // Filter tags by category
-  const getTagsForCategory = (category: readonly Tag[]) => {
-    return category.filter(tag => tags.includes(tag as Tag) && tagCounts[tag as Tag] > 0);
-  };
-
-  const categorizedTags = {
-    techniques: getTagsForCategory(tagCategories.techniques),
-    domains: getTagsForCategory(tagCategories.domains),
-    types: getTagsForCategory(tagCategories.types),
-  };
-
-  // Handlers
-  const handleClearAllTags = () => {
-    onSelectTags([]);
-  };
+  const hasActiveFilters = selectedYear !== null || selectedTags.length > 0;
 
   const handleToggleTag = (tag: Tag) => {
     if (selectedTags.includes(tag)) {
-      onSelectTags(selectedTags.filter(t => t !== tag));
+      onSelectTags(selectedTags.filter((item) => item !== tag));
     } else {
       onSelectTags([...selectedTags, tag]);
     }
   };
 
-  const isAllTagsSelected = selectedTags.length === 0;
+  const countLabel =
+    filteredCount === 1 ? t['filters.project'] : t['filters.projects'];
 
   return (
-    <div className="mb-8 py-4 px-5 rounded-xl bg-background-secondary/80 border border-border shadow-sm backdrop-blur-sm">
-      {/* Mobile: Stacked layout */}
-      <div className="md:hidden space-y-4">
-        {/* Years */}
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <Calendar className="w-3.5 h-3.5 text-foreground-secondary" />
-            <span className="text-xs font-medium text-foreground-secondary uppercase tracking-wide">{t['filters.yearLabel']}</span>
-          </div>
-          {/* First line: All years button centered */}
-          <div className="flex justify-center mb-2">
-            <button
-              onClick={() => onSelectYear(null)}
-              className={`px-3 py-1.5 rounded-lg text-sm transition-all border active:scale-95 ${
-                selectedYear === null
-                  ? 'bg-accent text-white border-accent'
-                  : 'bg-background border-border text-foreground hover:text-accent hover:border-accent'
-              }`}
-            >
-              {t['filters.allYears']}
-            </button>
-          </div>
-          {/* Second line: Year buttons centered */}
-          <div className="flex flex-wrap gap-2 justify-center">
-            {years.map((item) => (
-              <button
-                key={item.year}
-                onClick={() => onSelectYear(item.year === selectedYear ? null : item.year)}
-                className={`px-3 py-1.5 rounded-lg text-sm transition-all border active:scale-95 ${
-                  selectedYear === item.year
-                    ? 'bg-accent text-white border-accent'
-                    : 'bg-background border-border text-foreground hover:text-accent hover:border-accent'
-                }`}
-              >
-                {item.year} <span className="opacity-60">({item.count})</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Tags */}
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <Filter className="w-3.5 h-3.5 text-foreground-secondary" />
-            <span className="text-xs font-medium text-foreground-secondary uppercase tracking-wide">{t['filters.tagsLabel']}</span>
-          </div>
-          {/* First line: All tags button centered */}
-          <div className="flex justify-center mb-2">
-            <button
-              onClick={handleClearAllTags}
-              className={`px-3 py-1.5 rounded-lg text-sm transition-all border active:scale-95 ${
-                isAllTagsSelected
-                  ? 'bg-accent text-white border-accent'
-                  : 'bg-background border-border text-foreground hover:text-accent hover:border-accent'
-              }`}
-            >
-              {t['projects.filter.all']}
-            </button>
-          </div>
-          {/* Second line: Tag buttons centered */}
-          <div className="flex flex-wrap gap-2 justify-center">
-            {tags.map((tag) => {
-              const isSelected = selectedTags.includes(tag);
-              return (
-                <button
-                  key={tag}
-                  onClick={() => handleToggleTag(tag)}
-                  className={`px-3 py-1.5 rounded-lg text-sm transition-all border active:scale-95 ${
-                    isSelected
-                      ? 'bg-accent text-white border-accent'
-                      : 'bg-background border-border text-foreground hover:text-accent hover:border-accent'
-                  }`}
-                >
-                  {translateTag(tag)}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Desktop: Timeline + Filters on separate lines */}
-      <div className="hidden md:block space-y-3">
-        {/* Line 1: Year Timeline */}
-        <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2 flex-shrink-0 w-24">
-            <Calendar className="w-3.5 h-3.5 text-foreground-secondary" />
-            <span className="text-xs font-medium text-foreground-secondary uppercase tracking-wide">{t['filters.yearLabel']}</span>
-          </div>
+    <div className="mb-8 p-4 sm:p-5 rounded-xl bg-background-secondary/80 border border-border shadow-sm backdrop-blur-sm space-y-4">
+      {/* Row 1: Period filter + live count + reset */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground-secondary uppercase tracking-wider mr-1">
+            <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+            {t['filters.yearLabel']}
+          </span>
 
           <button
+            type="button"
             onClick={() => onSelectYear(null)}
-            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all border hover:scale-[1.02] active:scale-[0.98] ${
+            aria-pressed={selectedYear === null}
+            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all border active:scale-95 ${
               selectedYear === null
-                ? 'bg-accent text-white border-accent'
+                ? 'bg-accent text-white border-accent shadow-sm shadow-accent/20'
                 : 'bg-background border-border text-foreground hover:text-accent hover:border-accent'
             }`}
           >
             {t['filters.allYears']}
           </button>
 
-          {/* Timeline */}
-          <div className="flex-1 relative min-w-[200px] max-w-[500px] my-2">
-            <div className="relative h-0.5 bg-accent/20 rounded-full">
-              {years.map((item, index) => {
-                const isSelected = selectedYear === item.year;
-                const position = (index / (years.length - 1)) * 100;
+          {years.map((item) => {
+            const isSelected = selectedYear === item.year;
+            const isEmpty = item.count === 0 && !isSelected;
 
-                return (
-                  <div
-                    key={item.year}
-                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2"
-                    style={{ left: `${position}%` }}
-                  >
-                    <button
-                      onClick={() => onSelectYear(item.year === selectedYear ? null : item.year)}
-                      className="group block"
-                    >
-                      <div
-                        className={`w-3 h-3 rounded-full border-2 transition-all hover:scale-[1.15] active:scale-95 ${
-                          isSelected
-                            ? 'bg-accent border-accent shadow-md shadow-accent/30'
-                            : 'bg-background border-accent/40 hover:border-accent'
-                        }`}
-                      />
-
-                      {/* Tooltip */}
-                      <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
-                        <div className="bg-foreground text-background px-2 py-1 rounded text-xs font-medium whitespace-nowrap">
-                          {item.year} ({item.count})
-                        </div>
-                      </div>
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Year labels */}
-          <div className="flex items-center gap-2">
-            {years.map((item) => (
+            return (
               <button
-                key={`label-${item.year}`}
-                onClick={() => onSelectYear(item.year === selectedYear ? null : item.year)}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all border hover:scale-[1.02] active:scale-[0.98] ${
-                  selectedYear === item.year
-                    ? 'bg-accent text-white border-accent'
-                    : 'bg-background border-border text-foreground hover:text-accent hover:border-accent'
+                type="button"
+                key={item.year}
+                disabled={isEmpty}
+                aria-pressed={isSelected}
+                onClick={() => onSelectYear(isSelected ? null : item.year)}
+                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all border active:scale-95 ${
+                  isSelected
+                    ? 'bg-accent text-white border-accent shadow-sm shadow-accent/20'
+                    : isEmpty
+                      ? 'bg-background/40 border-border/50 text-foreground-secondary/40 cursor-not-allowed'
+                      : 'bg-background border-border text-foreground hover:text-accent hover:border-accent'
                 }`}
               >
                 {item.year}
-                <span className="ml-1 text-xs opacity-60">({item.count})</span>
+                <span className={`ml-1 text-xs ${isSelected ? 'opacity-80' : 'opacity-60'}`}>
+                  ({item.count})
+                </span>
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
-        {/* Line 2: Tag Filters */}
-        <div className="pt-3 border-t border-border/50">
-          <div className="space-y-4">
-            <div className="flex items-center gap-6">
-              <div className="flex items-center gap-2 w-24">
-                <Filter className="w-3.5 h-3.5 text-foreground-secondary" />
-                <span className="text-xs font-medium text-foreground-secondary uppercase tracking-wide">{t['filters.tagsLabel']}</span>
+        <div className="flex items-center gap-3 text-sm text-foreground-secondary">
+          <span>
+            <strong className="font-semibold text-foreground">{filteredCount}</strong>
+            {hasActiveFilters && <span className="opacity-60"> / {totalCount}</span>}{' '}
+            {countLabel}
+          </span>
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={onReset}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-accent bg-accent/10 hover:bg-accent hover:text-white transition-colors active:scale-95"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              {t['filters.reset']}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Row 2: 2-axis Tag Groups */}
+      <div className="pt-3.5 border-t border-border/60 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {GROUP_ORDER.map((groupKey) => {
+          const group = TAG_GROUPS[groupKey];
+          const isPrimary = groupKey === 'tech';
+
+          return (
+            <div key={groupKey} className="space-y-2">
+              <div className="flex items-center gap-1.5">
+                <Filter className="w-3 h-3 text-foreground-secondary/70" aria-hidden="true" />
+                <h2 className="text-[11px] font-semibold text-foreground-secondary uppercase tracking-wider">
+                  {group.label[lang]}
+                </h2>
               </div>
 
-              <button
-                onClick={handleClearAllTags}
-                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all border hover:scale-[1.02] active:scale-[0.98] ${
-                  isAllTagsSelected
-                    ? 'bg-accent text-white border-accent'
-                    : 'bg-background border-border text-foreground hover:text-accent hover:border-accent'
-                }`}
-              >
-                {t['projects.filter.all']}
-              </button>
+              <div className="flex flex-wrap gap-1.5">
+                {group.tags.map((tag) => {
+                  const isSelected = selectedTags.includes(tag);
+                  const count = tagCounts[tag] ?? 0;
+                  const isEmpty = count === 0 && !isSelected;
+
+                  return (
+                    <button
+                      type="button"
+                      key={tag}
+                      disabled={isEmpty}
+                      aria-pressed={isSelected}
+                      onClick={() => handleToggleTag(tag)}
+                      className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all border active:scale-95 ${
+                        isSelected
+                          ? 'bg-accent text-white border-accent shadow-sm shadow-accent/20'
+                          : isEmpty
+                            ? 'bg-background/40 border-border/50 text-foreground-secondary/40 cursor-not-allowed'
+                            : isPrimary
+                              ? 'bg-accent/10 border-transparent text-accent hover:bg-accent hover:text-white'
+                              : 'bg-background border-border text-foreground-secondary hover:border-accent/60 hover:text-foreground'
+                      }`}
+                    >
+                      {getTagLabel(tag, lang)}
+                      <span className={`ml-1.5 text-xs ${isSelected ? 'opacity-80' : 'opacity-60'}`}>
+                        ({count})
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-
-            {/* Categories */}
-            <div className="grid grid-cols-3 gap-4">
-              {/* Techniques */}
-              {categorizedTags.techniques.length > 0 && (
-                <div>
-                  <h3 className="text-[10px] font-semibold text-foreground-secondary uppercase tracking-wider mb-1.5 text-center">
-                    {t['filters.techniques']}
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5 justify-center">
-                    {categorizedTags.techniques.map((tag) => {
-                      const isSelected = selectedTags.includes(tag);
-                      return (
-                        <button
-                          key={tag}
-                          onClick={() => handleToggleTag(tag)}
-                          className={`px-3 py-1.5 rounded-lg text-sm transition-all border hover:scale-[1.02] active:scale-[0.98] ${
-                            isSelected
-                              ? 'bg-accent text-white border-accent'
-                              : 'bg-background border-border text-foreground hover:text-accent hover:border-accent'
-                          }`}
-                        >
-                          {translateTag(tag)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Domains */}
-              {categorizedTags.domains.length > 0 && (
-                <div>
-                  <h3 className="text-[10px] font-semibold text-foreground-secondary uppercase tracking-wider mb-1.5 text-center">
-                    {t['filters.domains']}
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5 justify-center">
-                    {categorizedTags.domains.map((tag) => {
-                      const isSelected = selectedTags.includes(tag);
-                      return (
-                        <button
-                          key={tag}
-                          onClick={() => handleToggleTag(tag)}
-                          className={`px-3 py-1.5 rounded-lg text-sm transition-all border hover:scale-[1.02] active:scale-[0.98] ${
-                            isSelected
-                              ? 'bg-accent text-white border-accent'
-                              : 'bg-background border-border text-foreground hover:text-accent hover:border-accent'
-                          }`}
-                        >
-                          {translateTag(tag)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Types */}
-              {categorizedTags.types.length > 0 && (
-                <div>
-                  <h3 className="text-[10px] font-semibold text-foreground-secondary uppercase tracking-wider mb-1.5 text-center">
-                    {t['filters.types']}
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5 justify-center">
-                    {categorizedTags.types.map((tag) => {
-                      const isSelected = selectedTags.includes(tag);
-                      return (
-                        <button
-                          key={tag}
-                          onClick={() => handleToggleTag(tag)}
-                          className={`px-3 py-1.5 rounded-lg text-sm transition-all border hover:scale-[1.02] active:scale-[0.98] ${
-                            isSelected
-                              ? 'bg-accent text-white border-accent'
-                              : 'bg-background border-border text-foreground hover:text-accent hover:border-accent'
-                          }`}
-                        >
-                          {translateTag(tag)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+          );
+        })}
       </div>
     </div>
   );

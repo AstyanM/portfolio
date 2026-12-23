@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { getLangFromUrl, useTranslations, getProjectsPath, translateTag } from '@/i18n/utils';
+import { getLangFromUrl, useTranslations, getProjectsPath } from '@/i18n/utils';
+import { getTagClass, getTagLabel } from '@/lib/tags';
 import type { CollectionEntry } from 'astro:content';
 import { ExternalLink, Github, ArrowLeft, Users, Calendar, Lock } from 'lucide-react';
 import ReadingProgress from '@/components/react/ReadingProgress';
@@ -101,7 +102,7 @@ const ogImage = cover && !cover.src.endsWith('.svg') ? cover.src : undefined;
           tags.length > 0 && (
             <div class="flex flex-wrap gap-2 mb-6">
               {tags.map((tag) => (
-                <span class="tag">{translateTag(tag, lang)}</span>
+                <span class={getTagClass(tag)}>{getTagLabel(tag, lang)}</span>
               ))}
             </div>
           )

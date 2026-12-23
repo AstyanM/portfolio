@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Github, ExternalLink } from 'lucide-react';
-import type { Tag } from '@/consts';
-import { translateTag } from '@/i18n/utils';
+import { getTagClass, getTagLabel, type Tag } from '@/lib/tags';
 
 interface ProjectCardProps {
   title: string;
@@ -148,12 +147,12 @@ export default function ProjectCard({
           {tags.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {tags.slice(0, 3).map((tag) => (
-                <span key={tag} className="tag text-xs">
-                  {translateTag(tag, lang)}
+                <span key={tag} className={`${getTagClass(tag)} text-xs`}>
+                  {getTagLabel(tag, lang)}
                 </span>
               ))}
               {tags.length > 3 && (
-                <span className="tag text-xs">+{tags.length - 3}</span>
+                <span className="tag-secondary text-xs">+{tags.length - 3}</span>
               )}
             </div>
           )}

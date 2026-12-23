@@ -2,12 +2,10 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProjectCard from './ProjectCard';
 import ProjectCtaCard from './ProjectCtaCard';
-import TagFilterEnhanced from './TagFilterEnhanced';
-import type { Tag } from '@/consts';
-import { availableTags } from '@/consts';
+import type { Tag } from '@/lib/tags';
 import { ui } from '@/i18n/ui';
 
-interface Project {
+export interface ProjectItem {
   slug: string;
   title: string;
   description?: string;
@@ -21,7 +19,7 @@ interface Project {
 }
 
 interface ProjectGridProps {
-  projects: Project[];
+  projects: ProjectItem[];
   lang: 'fr' | 'en';
   showFilter?: boolean;
   mobileLimit?: number;
@@ -30,7 +28,6 @@ interface ProjectGridProps {
   };
   yearFilter?: number | null;
   selectedTags?: Tag[];
-  onSelectTags?: (tags: Tag[]) => void;
 }
 
 function useIsMobile(breakpoint = 768) {
@@ -46,68 +43,40 @@ function useIsMobile(breakpoint = 768) {
   return isMobile;
 }
 
-export default function ProjectGrid({ 
-  projects, 
-  lang, 
-  showFilter = true, 
-  mobileLimit, 
-  ctaCard, 
+export default function ProjectGrid({
+  projects,
+  lang,
+  mobileLimit,
+  ctaCard,
   yearFilter,
-  selectedTags: externalSelectedTags,
-  onSelectTags: externalOnSelectTags,
+  selectedTags = [],
 }: ProjectGridProps) {
-  const [internalSelectedTags, setInternalSelectedTags] = useState<Tag[]>([]);
   const isMobile = useIsMobile();
 
-  // Use external state if provided, otherwise use internal
-  const selectedTags = externalSelectedTags !== undefined ? externalSelectedTags : internalSelectedTags;
-  const setSelectedTags = externalOnSelectTags !== undefined ? externalOnSelectTags : setInternalSelectedTags;
-
-  // Calculate tag counts
-  const tagCounts = availableTags.reduce((acc, tag) => {
-    acc[tag] = projects.filter((p) => p.tags.includes(tag)).length;
-    return acc;
-  }, {} as Record<Tag, number>);
-
-  // Get tags that are actually used in projects, sorted by usage count (descending)
-  const usedTags = availableTags
-    .filter((tag) => tagCounts[tag] > 0)
-    .sort((a, b) => tagCounts[b] - tagCounts[a]);
-
   // Apply year filter first
-  const yearFilteredProjects = yearFilter 
+  const yearFilteredProjects = yearFilter
     ? projects.filter((p) => p.year === yearFilter)
     : projects;
 
-  // Apply tag filter - project must have AT LEAST ONE selected tag (OR logic)
-  // Then sort by number of matching tags (most matches first)
-  const tagFilteredProjects = selectedTags.length > 0
-    ? yearFilteredProjects
-        .filter((p) => selectedTags.some(tag => p.tags.includes(tag)))
-        .sort((a, b) => {
-          const aMatches = selectedTags.filter(tag => a.tags.includes(tag)).length;
-          const bMatches = selectedTags.filter(tag => b.tags.includes(tag)).length;
-          return bMatches - aMatches; // Sort descending by number of matches
-        })
-    : yearFilteredProjects;
+  // Apply tag filter (OR logic, ranked by number of matching tags)
+  const tagFilteredProjects =
+    selectedTags.length > 0
+      ? yearFilteredProjects
+          .filter((p) => selectedTags.some((tag) => p.tags.includes(tag)))
+          .sort((a, b) => {
+            const aMatches = selectedTags.filter((tag) => a.tags.includes(tag)).length;
+            const bMatches = selectedTags.filter((tag) => b.tags.includes(tag)).length;
+            return bMatches - aMatches;
+          })
+      : yearFilteredProjects;
 
-  const filteredProjects = mobileLimit && isMobile
-    ? tagFilteredProjects.slice(0, mobileLimit)
-    : tagFilteredProjects;
+  const filteredProjects =
+    mobileLimit && isMobile
+      ? tagFilteredProjects.slice(0, mobileLimit)
+      : tagFilteredProjects;
 
   return (
     <div>
-      {showFilter && usedTags.length > 0 && (
-        <TagFilterEnhanced
-          tags={usedTags}
-          selectedTags={selectedTags}
-          onSelectTags={setSelectedTags}
-          lang={lang}
-          tagCounts={tagCounts}
-          totalCount={projects.length}
-        />
-      )}
-
       <motion.div
         layout
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
@@ -138,7 +107,7 @@ export default function ProjectGrid({
               />
             </motion.div>
           ))}
-          
+
           {/* CTA Card as last item */}
           {ctaCard && (
             <motion.div
@@ -150,7 +119,7 @@ export default function ProjectGrid({
               transition={{ duration: 0.3 }}
               className="h-full"
             >
-              <ProjectCtaCard 
+              <ProjectCtaCard
                 href={ctaCard.href}
                 lang={lang}
                 index={filteredProjects.length}

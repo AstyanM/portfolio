@@ -2,7 +2,8 @@
 import { getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import { ArrowRight, Star } from 'lucide-react';
-import { getProjectPath, useTranslations, translateTag } from '@/i18n/utils';
+import { getProjectPath, useTranslations } from '@/i18n/utils';
+import { getTagClass, getTagLabel } from '@/lib/tags';
 import type { Lang } from '@/i18n/ui';
 
 const { lang = 'en' } = Astro.props;
@@ -55,8 +56,8 @@ if (data.cover) {
         <!-- Tags & CTA: hidden on mobile, shown on desktop -->
         <div class="hidden lg:flex flex-wrap gap-2 mb-8 stagger-item">
           {data.tags.slice(0, 4).map(tag => (
-            <span class="tag">
-              {translateTag(tag, lang as Lang)}
+            <span class={getTagClass(tag)}>
+              {getTagLabel(tag, lang as Lang)}
             </span>
           ))}
         </div>
@@ -125,8 +126,8 @@ if (data.cover) {
       <div class="lg:hidden">
         <div class="flex flex-wrap gap-2 mb-8">
           {data.tags.slice(0, 4).map(tag => (
-            <span class="tag">
-              {translateTag(tag, lang as Lang)}
+            <span class={getTagClass(tag)}>
+              {getTagLabel(tag, lang as Lang)}
             </span>
           ))}
         </div>
