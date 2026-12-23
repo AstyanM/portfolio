@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  Bilingual (EN/FR) portfolio website showcasing engineering and research projects<br>in deep learning, signal processing, embedded systems and web development.
+  Bilingual (EN/FR) portfolio website showcasing engineering and research projects<br>in deep learning, NLP, signal processing, security, embedded systems and web development.
 </p>
 
 <p align="center">
@@ -24,14 +24,15 @@
 
 ## Features
 
-- **Bilingual** — Full English/French support with locale-prefixed routing and language switcher
-- **Dark / Light mode** — Class-based theming with system preference detection
-- **Project showcase** — Grid and timeline views with tag-based filtering
-- **Rich markdown** — LaTeX equations (KaTeX), syntax highlighting (Shiki), video embedding, figure captions
-- **Project detail pages** — Table of contents, reading progress bar, image lightbox, appendices with bibliography and downloadable documents
-- **Animations** — Scroll-triggered animations and typewriter effect via framer-motion, with `prefers-reduced-motion` support
-- **Optimized images** — Sharp-based image processing at build time with automatic WebP conversion and fallback for oversized images
-- **RSS feed** — Auto-generated project feed
+- **Bilingual (EN/FR)** — Locale-prefixed routing (`/en/projects/...`, `/fr/projets/...`), language switcher, localized metadata and `hreflang` alternates
+- **Dark / Light mode** — Class-based Warm Stone & Amber theme with OS preference detection and theme-synced SVG covers
+- **Project showcase** — 13 published bilingual projects with spotlight section, tag/year filtering and similar-project recommendations
+- **Rich markdown** — LaTeX equations (KaTeX), Shiki syntax highlighting with copy buttons, automatic video embedding, and figure captions
+- **Project detail pages** — Executive summary, key impact metrics, table of contents, reading progress bar, image lightbox, conclusion, and appendices (repository tree, bibliography, downloadable PDFs)
+- **Animations** — Scroll-triggered animations, View Transitions, and typewriter effect with `prefers-reduced-motion` support
+- **Optimized images** — Custom Sharp image pipeline at build time with WebP conversion and automatic fallback for oversized images
+- **SEO & RSS** — Auto-generated sitemap, JSON-LD structured data, dynamic font preloading, and dated RSS feed (`/rss.xml`)
+- **Automated CI checks** — Astro & TypeScript type-checking plus strict Linux link/asset verification on `dist/` before deploying
 
 ## Tech Stack
 
@@ -39,13 +40,14 @@
 |---|---|
 | Framework | Astro 5, React 19 |
 | Language | TypeScript |
-| Styling | Tailwind CSS 3.4, CSS custom properties |
+| Styling | Tailwind CSS 3.4, CSS custom properties, `@fontsource-variable` |
 | Content | Markdown / MDX, Zod schema validation |
-| Math | remark-math, rehype-katex |
-| Animations | framer-motion, CSS animations |
-| Icons | lucide-react |
-| Images | Sharp |
-| Deployment | GitHub Pages, GitHub Actions |
+| Math | `remark-math`, `rehype-katex` |
+| Animations | Framer Motion, CSS animations, Astro View Transitions |
+| Icons | `lucide-react` |
+| Images | Sharp (custom service with WebP fallback) |
+| Quality & CI | `@astrojs/check`, `tsc`, `scripts/verify-dist.mjs`, GitHub Actions |
+| Deployment | GitHub Pages (`/portfolio/`) |
 
 ## Getting Started
 
@@ -62,88 +64,103 @@ cd portfolio
 npm install
 ```
 
-### Development
+### Scripts
 
 ```bash
-npm run dev        # Start dev server
-npm run build      # Build for production
-npm run preview    # Preview production build
+npm run dev        # Start local development server
+npm run check      # Run Astro and TypeScript type checks
+npm run build      # Build static site into dist/
+npm run verify     # Verify all built links, assets, public/ ASCII paths, and rss.xml
+npm run preview    # Preview production build locally
 ```
 
 ## Project Structure
 
-```
-src/
-├── assets/images/projects/  # Project images (optimized at build)
-├── components/
-│   ├── astro/               # Server-rendered components
-│   └── react/               # Interactive client components
-├── content/
-│   ├── config.ts            # Zod content schemas
-│   └── projects/{en,fr}/    # Bilingual project markdown files
-├── i18n/
-│   ├── ui.ts                # Translation strings (60+ keys)
-│   └── utils.ts             # i18n helper functions
-├── layouts/
-│   ├── BaseLayout.astro     # Main layout (ViewTransitions)
-│   └── ProjectLayout.astro  # Project detail layout
-├── pages/
-│   ├── en/                  # English routes
-│   ├── fr/                  # French routes
-│   ├── index.astro          # Root redirect
-│   ├── 404.astro            # Error page
-│   └── rss.xml.ts           # RSS feed
-├── plugins/                 # Custom rehype plugins
-├── services/                # Custom Astro services (image-service.mjs)
-├── styles/global.css        # Theme variables & prose styles
-└── consts.ts                # Available tags
+```text
+.
+├── .github/workflows/deploy.yml # CI check, build, dist verification, and GitHub Pages deploy
+├── public/                      # Static assets (CVs, favicons, PDFs, videos, SVGs — ASCII names only)
+├── scripts/
+│   ├── invert_logo_colors.py    # Utility to generate light/dark school logos
+│   └── verify-dist.mjs          # Strict Linux-compatible link & asset verifier for dist/
+└── src/
+    ├── assets/images/projects/  # Project images & transparent cover SVGs (optimized at build)
+    ├── components/
+    │   ├── astro/               # Server-rendered components (Appendix, BaseHead, Timeline, etc.)
+    │   └── react/               # Interactive islands (Header, Lightbox, ProjectGrid, TOC, etc.)
+    ├── content/
+    │   ├── config.ts            # Zod content collection schema
+    │   └── projects/{en,fr}/    # Bilingual project markdown pairs
+    ├── i18n/
+    │   ├── ui.ts                # Translation dictionary
+    │   └── utils.ts             # Routing & i18n helpers
+    ├── layouts/
+    │   ├── BaseLayout.astro     # Main layout with View Transitions
+    │   └── ProjectLayout.astro  # Project detail layout
+    ├── pages/
+    │   ├── en/                  # English routes (/en, /en/projects/...)
+    │   ├── fr/                  # French routes (/fr, /fr/projets/...)
+    │   ├── index.astro          # Redirect to default locale
+    │   ├── 404.astro            # Error page
+    │   └── rss.xml.ts           # RSS feed endpoint
+    ├── plugins/                 # Custom rehype plugins (base-url, figure-caption, video)
+    ├── services/                # Custom Sharp image service (image-service.mjs)
+    ├── styles/global.css        # Design tokens, dark mode & prose styles
+    └── consts.ts                # Allowed project tags
 ```
 
 ## Adding a Project
 
-1. Create a markdown file in both `src/content/projects/fr/` and `src/content/projects/en/` with the **same filename**
-2. Add frontmatter:
+1. Create symmetric markdown files in `src/content/projects/fr/{slug}.md` and `src/content/projects/en/{slug}.md` with the **same filename**.
+2. Add the frontmatter (validated by Zod in `src/content/config.ts`):
 
 ```yaml
 ---
 title: "Project Title"          # required
 lang: en                        # en | fr
-description: "Full project summary"
+description: "Full project description"
 cardDescription: "Short one-liner for project cards"
-date: "2024-06-15"
-year: 2024
-tags: ["Deep Learning", "Web"]  # from src/consts.ts
-cover: "./cover.jpg"
-teamSize: 3
-liveUrl: https://example.com
-repoUrl: https://github.com/...
+year: 2026
+month: 12
+tags: ["Deep Learning", "NLP"]  # exact values from src/consts.ts
+cover: "../../../assets/images/projects/{slug}/cover.svg"
+teamSize: 2
+liveUrl: "https://example.com"
+repoUrl: "https://github.com/AstyanM/..."
 repoPrivate: false
 draft: false
-conclusion: "Closing remarks displayed in a separate section."
+summary: "Accessible overview for non-specialists."
 impact:
   - value: "95%"
     label: "Accuracy"
+conclusion: "Closing remarks displayed in a dedicated section."
 appendix:
+  structure:
+    description: "Repository overview"
+    tree: |
+      project/
+      └── src/
   sources:
     - authors: "Doe, J."
-      year: 2023
+      year: 2024
       title: "Paper Title"
       publisher: "Journal"
-      url: https://...
+      url: "https://example.com/paper"
   documents:
     - title: "Report"
-      url: "/docs/report.pdf"
+      description: "Full PDF report"
+      url: "/images/projects/{slug}/report.pdf"
       type: pdf
 ---
 ```
 
-3. Place images in `src/assets/images/projects/{slug}/`
-4. Reference images in markdown with **relative paths**: `![alt](../../../assets/images/projects/{slug}/image.png)` — Astro will optimize them to WebP automatically
-5. For **SVGs or videos**, place them in `public/images/projects/{slug}/` and use absolute paths instead
+3. Place raster images and transparent `cover.svg` in `src/assets/images/projects/{slug}/` and reference raster images with **relative paths**: `![alt](../../../assets/images/projects/{slug}/image.png)`.
+4. Place downloadable PDFs, videos, or inline-linked SVGs in `public/images/projects/{slug}/` using **ASCII-only filenames** (no accents or spaces, to prevent Unicode NFD/NFC 404s on GitHub Pages) and reference them with root-relative paths (`/images/projects/{slug}/file.pdf`).
+5. Run `npm run check && npm run build && npm run verify` before pushing.
 
 ## Deployment
 
-The site deploys automatically to GitHub Pages on push to `main` via `.github/workflows/deploy.yml`.
+The site deploys automatically to GitHub Pages on every push to `main` via `.github/workflows/deploy.yml`, gated by `npm run check`, `npm run build`, and `npm run verify`.
 
 ```js
 // astro.config.mjs
@@ -153,7 +170,8 @@ base: '/portfolio/'
 
 ## Author
 
-**Astyan Martin** — Engineering student
+**Astyan Martin** — Engineering Student (École Centrale de Lille)
 
 - [GitHub](https://github.com/AstyanM)
+- [LinkedIn](https://linkedin.com/in/astyan-martin)
 - [Portfolio](https://astyanm.github.io/portfolio/)
