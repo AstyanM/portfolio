@@ -22,7 +22,7 @@ function isVideoUrl(url) {
 
 export function rehypeVideo() {
     return (tree) => {
-        visit(tree, 'element', (node, index, parent) => {
+        visit(tree, 'element', (node) => {
             // Look for links (<a>) that point to video files
             if (node.tagName === 'a' && node.properties?.href) {
                 const href = node.properties.href;

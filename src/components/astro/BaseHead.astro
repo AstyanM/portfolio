@@ -1,6 +1,7 @@
 ---
 import { getAlternateUrl, getAlternateLang } from '@/i18n/utils';
 import { defaultLang, type Lang } from '@/i18n/ui';
+import { PROFILE } from '@/data/profile';
 import soraFontUrl from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
 import plusJakartaFontUrl from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 
@@ -74,7 +75,7 @@ const defaultUrl = getAlternateUrl(Astro.url, defaultLang, Astro.site);
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
-<meta name="author" content="Astyan Martin" />
+<meta name="author" content={PROFILE.name} />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
@@ -93,7 +94,7 @@ const defaultUrl = getAlternateUrl(Astro.url, defaultLang, Astro.site);
 
 <!-- JSON-LD Structured Data -->
 {jsonLd && (
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 )}
 
 <!-- Theme initialization script (avoid FOUC) -->

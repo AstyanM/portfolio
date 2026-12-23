@@ -4,7 +4,7 @@ import Footer from '@/components/astro/Footer.astro';
 import Header from '@/components/react/Header';
 import '@/styles/global.css';
 import { getLangFromUrl } from '@/i18n/utils';
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title: string;
@@ -22,7 +22,7 @@ const currentPath = Astro.url.pathname;
 <html lang={lang} class="scroll-smooth">
   <head>
     <BaseHead title={title} description={description} image={image} lang={lang} jsonLd={jsonLd} />
-    <ViewTransitions />
+    <ClientRouter />
   </head>
   <body class="min-h-screen flex flex-col bg-background text-foreground">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded-lg focus:shadow-lg">
