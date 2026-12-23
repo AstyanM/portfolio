@@ -1,45 +1,69 @@
 <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .ss{stroke:#78716c}
+    .ss{stroke:#78716c}.fs{fill:#78716c}.sa{stroke:#d97706}.fa{fill:#d97706}
+    @media(prefers-color-scheme:dark){
+      .sa{stroke:#f59e0b}.fa{fill:#f59e0b}
+    }
   </style>
   <defs>
-    <linearGradient id="ag" x1="220" y1="60" x2="420" y2="300" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#fbbf24"/>
+    <linearGradient id="ag" x1="90" y1="90" x2="540" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
     </linearGradient>
   </defs>
-  <!-- Connecting circle -->
-  <circle cx="320" cy="180" r="120" stroke="url(#ag)" stroke-width="2" fill="none" opacity="0.3"/>
-  <!-- Petal 1: top -->
-  <ellipse cx="320" cy="82" rx="28" ry="52" fill="#d97706" opacity="0.7" transform="rotate(0 320 82)"/>
-  <!-- Petal 2: upper-right -->
-  <ellipse cx="410" cy="130" rx="28" ry="52" fill="#b45309" opacity="0.6" transform="rotate(72 410 130)"/>
-  <!-- Petal 3: lower-right -->
-  <ellipse cx="388" cy="234" rx="28" ry="52" fill="#d97706" opacity="0.5" transform="rotate(144 388 234)"/>
-  <!-- Petal 4: lower-left -->
-  <ellipse cx="252" cy="234" rx="28" ry="52" fill="#fbbf24" opacity="0.55" transform="rotate(-144 252 234)"/>
-  <!-- Petal 5: upper-left -->
-  <ellipse cx="230" cy="130" rx="28" ry="52" fill="#d97706" opacity="0.65" transform="rotate(-72 230 130)"/>
-  <!-- Center -->
-  <circle cx="320" cy="180" r="16" fill="url(#ag)" opacity="0.8"/>
-  <!-- Few-shot dots near petals -->
-  <circle cx="340" cy="55" r="3.5" fill="#78716c" opacity="0.5"/>
-  <circle cx="305" cy="50" r="3" fill="#78716c" opacity="0.4"/>
-  <circle cx="335" cy="40" r="2.5" fill="#78716c" opacity="0.45"/>
-  <circle cx="438" cy="118" r="3.5" fill="#78716c" opacity="0.5"/>
-  <circle cx="432" cy="145" r="3" fill="#78716c" opacity="0.4"/>
-  <circle cx="448" cy="135" r="2.5" fill="#78716c" opacity="0.45"/>
-  <circle cx="412" cy="258" r="3.5" fill="#78716c" opacity="0.5"/>
-  <circle cx="398" cy="268" r="3" fill="#78716c" opacity="0.4"/>
-  <circle cx="225" cy="258" r="3.5" fill="#78716c" opacity="0.5"/>
-  <circle cx="238" cy="265" r="3" fill="#78716c" opacity="0.4"/>
-  <circle cx="205" cy="118" r="3.5" fill="#78716c" opacity="0.5"/>
-  <circle cx="210" cy="142" r="3" fill="#78716c" opacity="0.4"/>
-  <!-- Faint radial lines -->
-  <g class="ss" stroke-width="0.8" opacity="0.15">
-    <line x1="320" y1="180" x2="320" y2="20"/>
-    <line x1="320" y1="180" x2="460" y2="80"/>
-    <line x1="320" y1="180" x2="440" y2="300"/>
-    <line x1="320" y1="180" x2="200" y2="300"/>
-    <line x1="320" y1="180" x2="180" y2="80"/>
+
+  <!-- Top-left: Vision encoder input (image patches) -->
+  <rect x="92" y="88" width="96" height="72" rx="10" fill="#78716c" opacity="0.06"/>
+  <rect x="92" y="88" width="96" height="72" rx="10" class="ss" stroke-width="1.6" opacity="0.52"/>
+  <rect x="106" y="102" width="20" height="20" rx="3" class="fs" opacity="0.26"/>
+  <rect x="130" y="102" width="20" height="20" rx="3" fill="#d97706" opacity="0.65"/>
+  <rect x="154" y="102" width="20" height="20" rx="3" class="fs" opacity="0.22"/>
+  <rect x="106" y="126" width="20" height="20" rx="3" fill="#fbbf24" opacity="0.55"/>
+  <rect x="130" y="126" width="20" height="20" rx="3" class="fs" opacity="0.24"/>
+  <rect x="154" y="126" width="20" height="20" rx="3" fill="#d97706" opacity="0.45"/>
+
+  <!-- Bottom-left: Text prompt input (learnable tokens + class) -->
+  <rect x="92" y="200" width="96" height="72" rx="10" fill="#78716c" opacity="0.06"/>
+  <rect x="92" y="200" width="96" height="72" rx="10" class="ss" stroke-width="1.6" opacity="0.52"/>
+  <line x1="108" y1="222" x2="146" y2="222" class="sa" stroke-width="3" stroke-linecap="round" opacity="0.80"/>
+  <line x1="154" y1="222" x2="172" y2="222" class="ss" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <line x1="108" y1="238" x2="168" y2="238" class="ss" stroke-width="2.5" stroke-linecap="round" opacity="0.40"/>
+  <line x1="108" y1="252" x2="152" y2="252" class="ss" stroke-width="2.5" stroke-linecap="round" opacity="0.32"/>
+
+  <!-- Converging projection arrows into shared latent space -->
+  <path d="M196 124 Q246 124 294 156" class="ss" stroke-width="1.8" stroke-linecap="round" opacity="0.48"/>
+  <path d="M286 156 L296 157 L291 148" class="ss" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <path d="M196 236 Q246 236 294 204" class="sa" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+  <path d="M291 212 L296 203 L286 204" class="sa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+
+  <!-- Right: Shared Vision-Language Embedding Space with 3 Few-Shot Clusters -->
+  <circle cx="426" cy="180" r="106" class="ss" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.30"/>
+
+  <!-- Decision boundaries separating the 3 clusters -->
+  <g class="ss" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.32">
+    <line x1="426" y1="180" x2="426" y2="78"/>
+    <line x1="426" y1="180" x2="516" y2="232"/>
+    <line x1="426" y1="180" x2="336" y2="232"/>
   </g>
+
+  <!-- Cluster 1 (upper-left) -->
+  <circle cx="382" cy="144" r="30" fill="#d97706" opacity="0.11"/>
+  <circle cx="374" cy="138" r="5" class="fa" opacity="0.90"/>
+  <circle cx="390" cy="134" r="4.5" class="fa" opacity="0.72"/>
+  <circle cx="382" cy="154" r="4.5" class="fa" opacity="0.80"/>
+
+  <!-- Cluster 2 (upper-right) -->
+  <circle cx="472" cy="146" r="30" fill="#fbbf24" opacity="0.12"/>
+  <circle cx="468" cy="136" r="5" fill="#fbbf24" opacity="0.92"/>
+  <circle cx="484" cy="148" r="4.5" fill="#fbbf24" opacity="0.78"/>
+  <circle cx="464" cy="156" r="4.5" class="fa" opacity="0.72"/>
+
+  <!-- Cluster 3 (bottom) -->
+  <circle cx="426" cy="232" r="28" fill="#78716c" opacity="0.10"/>
+  <circle cx="416" cy="228" r="4.5" class="fs" opacity="0.70"/>
+  <circle cx="436" cy="226" r="5" class="fa" opacity="0.82"/>
+  <circle cx="426" cy="242" r="4.5" class="fs" opacity="0.60"/>
+
+  <!-- Center alignment anchor -->
+  <circle cx="426" cy="180" r="4" fill="url(#ag)" opacity="0.85"/>
 </svg>

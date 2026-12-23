@@ -1,47 +1,49 @@
 <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .ss{stroke:#78716c}
+    .ss{stroke:#78716c}.fs{fill:#78716c}.sa{stroke:#d97706}.fa{fill:#d97706}
+    @media(prefers-color-scheme:dark){
+      .sa{stroke:#f59e0b}.fa{fill:#f59e0b}
+    }
   </style>
   <defs>
-    <linearGradient id="ag" x1="180" y1="40" x2="460" y2="180" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#78716c"/><stop offset="50%" stop-color="#d97706"/><stop offset="100%" stop-color="#fbbf24"/>
-    </linearGradient>
-    <linearGradient id="ag2" x1="200" y1="60" x2="440" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#fbbf24"/>
+    <linearGradient id="ag" x1="354" y1="176" x2="538" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
     </linearGradient>
   </defs>
-  <!-- Semicircular gauge -->
-  <path d="M180 210 A140 140 0 0 1 460 210" stroke="url(#ag)" stroke-width="14" fill="none" opacity="0.6" stroke-linecap="round"/>
-  <!-- Gauge background track -->
-  <path d="M180 210 A140 140 0 0 1 460 210" stroke="#78716c" stroke-width="14" fill="none" opacity="0.1" stroke-linecap="round"/>
-  <!-- Tick marks around gauge -->
-  <g class="ss" stroke-width="2" opacity="0.3">
-    <line x1="185" y1="200" x2="195" y2="195"/>
-    <line x1="200" y1="145" x2="212" y2="148"/>
-    <line x1="240" y1="100" x2="248" y2="108"/>
-    <line x1="295" y1="75" x2="298" y2="87"/>
-    <line x1="350" y1="72" x2="350" y2="84"/>
-    <line x1="402" y1="85" x2="398" y2="97"/>
-    <line x1="440" y1="115" x2="432" y2="122"/>
-    <line x1="458" y1="160" x2="448" y2="162"/>
-    <line x1="458" y1="200" x2="448" y2="197"/>
-  </g>
-  <!-- Needle pointing to upper-right (good score) -->
-  <line x1="320" y1="210" x2="420" y2="105" stroke="#d97706" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
-  <circle cx="320" cy="210" r="8" fill="#d97706" opacity="0.7"/>
-  <circle cx="320" cy="210" r="4" fill="#fbbf24" opacity="0.9"/>
-  <!-- Sub-metric bars below -->
-  <!-- Bar 1: Structure -->
-  <rect x="170" y="258" width="120" height="12" rx="4" fill="#78716c" opacity="0.12"/>
-  <rect x="170" y="258" width="90" height="12" rx="4" fill="#d97706" opacity="0.5"/>
-  <!-- Bar 2: Grammar -->
-  <rect x="170" y="280" width="120" height="12" rx="4" fill="#78716c" opacity="0.12"/>
-  <rect x="170" y="280" width="105" height="12" rx="4" fill="#d97706" opacity="0.6"/>
-  <!-- Bar 3: Readability -->
-  <rect x="170" y="302" width="120" height="12" rx="4" fill="#78716c" opacity="0.12"/>
-  <rect x="170" y="302" width="80" height="12" rx="4" fill="#fbbf24" opacity="0.5"/>
-  <!-- Bar labels (small dots) -->
-  <circle cx="158" cy="264" r="3" fill="#d97706" opacity="0.5"/>
-  <circle cx="158" cy="286" r="3" fill="#d97706" opacity="0.6"/>
-  <circle cx="158" cy="308" r="3" fill="#fbbf24" opacity="0.5"/>
+
+  <!-- Left: Minimalist Motivation Letter Sheet -->
+  <rect x="92" y="76" width="172" height="208" rx="12" fill="#78716c" opacity="0.06"/>
+  <rect x="92" y="76" width="172" height="208" rx="12" class="ss" stroke-width="1.6" opacity="0.50"/>
+
+  <!-- Document text lines with highlighted key segments -->
+  <line x1="116" y1="110" x2="178" y2="110" class="ss" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>
+  <line x1="116" y1="134" x2="240" y2="134" class="ss" stroke-width="2.5" stroke-linecap="round" opacity="0.32"/>
+  <line x1="116" y1="154" x2="188" y2="154" class="sa" stroke-width="4" stroke-linecap="round" opacity="0.82"/>
+  <line x1="198" y1="154" x2="240" y2="154" class="ss" stroke-width="2.5" stroke-linecap="round" opacity="0.30"/>
+  <line x1="116" y1="176" x2="232" y2="176" class="ss" stroke-width="2.5" stroke-linecap="round" opacity="0.32"/>
+  <line x1="116" y1="198" x2="162" y2="198" class="ss" stroke-width="2.5" stroke-linecap="round" opacity="0.30"/>
+  <line x1="172" y1="198" x2="238" y2="198" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" opacity="0.80"/>
+  <line x1="116" y1="220" x2="220" y2="220" class="ss" stroke-width="2.5" stroke-linecap="round" opacity="0.32"/>
+  <line x1="116" y1="242" x2="194" y2="242" class="sa" stroke-width="3.5" stroke-linecap="round" opacity="0.62"/>
+
+  <!-- Center transition arrow -->
+  <line x1="286" y1="180" x2="338" y2="180" class="sa" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+  <path d="M330 173 L340 180 L330 187" class="sa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+
+  <!-- Right: Semicircular Score Gauge -->
+  <path d="M368 182 A78 78 0 0 1 524 182" class="ss" stroke-width="9" stroke-linecap="round" opacity="0.16"/>
+  <path d="M368 182 A78 78 0 0 1 506 132" stroke="url(#ag)" stroke-width="9" stroke-linecap="round" opacity="0.88"/>
+  <line x1="446" y1="182" x2="496" y2="132" class="sa" stroke-width="3" stroke-linecap="round" opacity="0.88"/>
+  <circle cx="446" cy="182" r="6" class="fa" opacity="0.88"/>
+
+  <!-- Three centered criterion score bars directly beneath gauge -->
+  <rect x="364" y="218" width="164" height="10" rx="5" class="fs" opacity="0.15"/>
+  <rect x="364" y="218" width="134" height="10" rx="5" fill="url(#ag)" opacity="0.82"/>
+
+  <rect x="364" y="242" width="164" height="10" rx="5" class="fs" opacity="0.15"/>
+  <rect x="364" y="242" width="148" height="10" rx="5" fill="url(#ag)" opacity="0.90"/>
+
+  <rect x="364" y="266" width="164" height="10" rx="5" class="fs" opacity="0.15"/>
+  <rect x="364" y="266" width="112" height="10" rx="5" fill="url(#ag)" opacity="0.70"/>
 </svg>

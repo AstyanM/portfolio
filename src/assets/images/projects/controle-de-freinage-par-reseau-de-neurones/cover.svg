@@ -1,44 +1,76 @@
 <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .ss{stroke:#78716c}
+    .ss{stroke:#78716c}.fs{fill:#78716c}.sa{stroke:#d97706}.fa{fill:#d97706}
+    @media(prefers-color-scheme:dark){
+      .sa{stroke:#f59e0b}.fa{fill:#f59e0b}
+    }
   </style>
   <defs>
-    <linearGradient id="ag" x1="160" y1="80" x2="480" y2="280" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#fbbf24"/>
+    <linearGradient id="ag" x1="88" y1="180" x2="552" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
     </linearGradient>
   </defs>
-  <!-- Circular feedback arrow -->
-  <path d="M320 80 A120 120 0 1 1 210 145" stroke="url(#ag)" stroke-width="4" fill="none" opacity="0.6" stroke-linecap="round"/>
-  <!-- Arrowhead on the loop -->
-  <polygon points="210,135 200,152 218,152" fill="#d97706" opacity="0.7"/>
-  <!-- Inner faint ring -->
-  <circle cx="320" cy="195" r="90" stroke="#78716c" stroke-width="0.8" fill="none" opacity="0.15"/>
-  <!-- Node 1: Wheel (top) -->
-  <circle cx="320" cy="80" r="28" fill="#d97706" opacity="0.15" stroke="#d97706" stroke-width="2" stroke-opacity="0.5"/>
-  <!-- Wheel spokes -->
-  <circle cx="320" cy="80" r="18" stroke="#d97706" stroke-width="1.5" fill="none" opacity="0.5"/>
-  <circle cx="320" cy="80" r="5" fill="#d97706" opacity="0.6"/>
-  <line x1="320" y1="62" x2="320" y2="98" stroke="#d97706" stroke-width="1.5" opacity="0.4"/>
-  <line x1="302" y1="80" x2="338" y2="80" stroke="#d97706" stroke-width="1.5" opacity="0.4"/>
-  <line x1="307" y1="67" x2="333" y2="93" stroke="#d97706" stroke-width="1.5" opacity="0.4"/>
-  <line x1="333" y1="67" x2="307" y2="93" stroke="#d97706" stroke-width="1.5" opacity="0.4"/>
-  <!-- Node 2: Neural zigzag (bottom-right) -->
-  <circle cx="430" cy="265" r="28" fill="#d97706" opacity="0.15" stroke="#d97706" stroke-width="2" stroke-opacity="0.5"/>
-  <path d="M414 275 L420 255 L426 270 L432 252 L438 268 L444 254" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-  <!-- Node 3: Gauge arc (bottom-left) -->
-  <circle cx="210" cy="265" r="28" fill="#d97706" opacity="0.15" stroke="#d97706" stroke-width="2" stroke-opacity="0.5"/>
-  <path d="M192 278 A22 22 0 0 1 228 278" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
-  <!-- Gauge needle -->
-  <line x1="210" y1="275" x2="222" y2="258" stroke="#d97706" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-  <circle cx="210" cy="275" r="3" fill="#d97706" opacity="0.7"/>
-  <!-- Gauge ticks -->
-  <line x1="192" y1="272" x2="194" y2="268" stroke="#78716c" stroke-width="1" opacity="0.4"/>
-  <line x1="210" y1="256" x2="210" y2="260" stroke="#78716c" stroke-width="1" opacity="0.4"/>
-  <line x1="228" y1="272" x2="226" y2="268" stroke="#78716c" stroke-width="1" opacity="0.4"/>
-  <!-- Connecting segments between nodes on the loop -->
-  <g class="ss" stroke-width="1" opacity="0.2" stroke-dasharray="4 4">
-    <line x1="320" y1="108" x2="430" y2="237"/>
-    <line x1="430" y1="265" x2="210" y2="265"/>
-    <line x1="210" y1="237" x2="320" y2="108"/>
+
+  <!-- Left: Slip-ratio control response chart -->
+  <line x1="88" y1="92" x2="88" y2="246" class="ss" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+  <line x1="88" y1="246" x2="292" y2="246" class="ss" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Optimal slip target band -->
+  <rect x="89" y="152" width="202" height="32" rx="4" fill="#d97706" opacity="0.12"/>
+  <line x1="89" y1="168" x2="291" y2="168" class="sa" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45"/>
+
+  <!-- Stabilized ABS slip curve -->
+  <path d="M90 108 C118 108 128 212 154 202 C178 193 186 150 212 162 C232 171 246 168 290 168"
+        stroke="url(#ag)" stroke-width="3" stroke-linecap="round" opacity="0.90"/>
+  <circle cx="290" cy="168" r="4.5" fill="#fbbf24" opacity="0.95"/>
+
+  <!-- Forward arrow: system state -> neural controller -->
+  <line x1="306" y1="168" x2="366" y2="168" class="ss" stroke-width="1.8" stroke-linecap="round" opacity="0.50"/>
+  <path d="M359 162 L368 168 L359 174" class="ss" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.50"/>
+
+  <!-- Right: Compact 3-layer Neural Controller (3 -> 4 -> 2) -->
+  <!-- Subtle network edges -->
+  <g class="ss" stroke-width="1.2" opacity="0.26">
+    <!-- L1 (390) to L2 (466) -->
+    <line x1="390" y1="120" x2="466" y2="104"/><line x1="390" y1="120" x2="466" y2="146"/>
+    <line x1="390" y1="120" x2="466" y2="190"/><line x1="390" y1="120" x2="466" y2="232"/>
+    <line x1="390" y1="168" x2="466" y2="104"/><line x1="390" y1="168" x2="466" y2="146"/>
+    <line x1="390" y1="168" x2="466" y2="190"/><line x1="390" y1="168" x2="466" y2="232"/>
+    <line x1="390" y1="216" x2="466" y2="104"/><line x1="390" y1="216" x2="466" y2="146"/>
+    <line x1="390" y1="216" x2="466" y2="190"/><line x1="390" y1="216" x2="466" y2="232"/>
+    <!-- L2 (466) to L3 (542) -->
+    <line x1="466" y1="104" x2="542" y2="144"/><line x1="466" y1="104" x2="542" y2="192"/>
+    <line x1="466" y1="146" x2="542" y2="144"/><line x1="466" y1="146" x2="542" y2="192"/>
+    <line x1="466" y1="190" x2="542" y2="144"/><line x1="466" y1="190" x2="542" y2="192"/>
+    <line x1="466" y1="232" x2="542" y2="144"/><line x1="466" y1="232" x2="542" y2="192"/>
   </g>
+
+  <!-- Active control signal path through network -->
+  <g class="sa" stroke-width="1.8" opacity="0.55">
+    <line x1="390" y1="168" x2="466" y2="146"/>
+    <line x1="390" y1="168" x2="466" y2="190"/>
+    <line x1="466" y1="146" x2="542" y2="144"/>
+    <line x1="466" y1="190" x2="542" y2="192"/>
+  </g>
+
+  <!-- Layer 1 nodes -->
+  <circle cx="390" cy="120" r="6" class="fs" opacity="0.55"/>
+  <circle cx="390" cy="168" r="6.5" class="fa" opacity="0.88"/>
+  <circle cx="390" cy="216" r="6" class="fs" opacity="0.55"/>
+
+  <!-- Layer 2 nodes -->
+  <circle cx="466" cy="104" r="6" class="fs" opacity="0.45"/>
+  <circle cx="466" cy="146" r="6.5" class="fa" opacity="0.85"/>
+  <circle cx="466" cy="190" r="6.5" class="fa" opacity="0.85"/>
+  <circle cx="466" cy="232" r="6" class="fs" opacity="0.45"/>
+
+  <!-- Layer 3 output nodes -->
+  <circle cx="542" cy="144" r="7" fill="url(#ag)" opacity="0.92"/>
+  <circle cx="542" cy="192" r="7" fill="url(#ag)" opacity="0.92"/>
+
+  <!-- Feedback loop returning brake actuation to system -->
+  <path d="M542 204 L542 278 Q542 292 528 292 L202 292 Q188 292 188 278 L188 258"
+        stroke="url(#ag)" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.72"/>
+  <path d="M182 266 L188 256 L194 266" class="sa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
 </svg>

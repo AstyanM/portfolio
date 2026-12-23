@@ -1,44 +1,38 @@
 <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .ss{stroke:#78716c}
+    .ss{stroke:#78716c}.sa{stroke:#d97706}.fa{fill:#d97706}
+    @media(prefers-color-scheme:dark){
+      .sa{stroke:#f59e0b}.fa{fill:#f59e0b}
+    }
   </style>
   <defs>
-    <linearGradient id="ag" x1="60" y1="180" x2="580" y2="180" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#fbbf24"/>
+    <linearGradient id="ag" x1="76" y1="180" x2="564" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
     </linearGradient>
   </defs>
-  <!-- Baseline -->
-  <line x1="40" y1="180" x2="600" y2="180" class="ss" stroke-width="1" opacity="0.2"/>
-  <!-- Amber sine wave (original sound, going right) -->
-  <path d="M40 180
-    Q80 100 120 180 Q160 260 200 180
-    Q240 100 280 180 Q320 260 360 180
-    Q400 100 440 180 Q480 260 520 180
-    Q560 100 600 180"
-    stroke="url(#ag)" stroke-width="3" fill="none" opacity="0.8"/>
-  <!-- Stone inverted sine wave (anti-noise, going left) -->
-  <path d="M40 180
-    Q80 260 120 180 Q160 100 200 180
-    Q240 260 280 180 Q320 100 360 180
-    Q400 260 440 180 Q480 100 520 180
-    Q560 260 600 180"
-    class="ss" stroke-width="3" fill="none" opacity="0.5"/>
-  <!-- Cancellation zone: center fade -->
-  <!-- Masking gradient overlay to show cancellation -->
-  <defs>
-    <linearGradient id="fade-in" x1="200" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-opacity="0"/><stop offset="100%" stop-opacity="1"/>
-    </linearGradient>
-    <linearGradient id="fade-out" x1="320" y1="0" x2="440" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-opacity="1"/><stop offset="100%" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <!-- Flat line in center showing cancellation result -->
-  <line x1="240" y1="180" x2="400" y2="180" stroke="#d97706" stroke-width="2.5" opacity="0.6" stroke-linecap="round"/>
-  <!-- Small glow at center point -->
-  <circle cx="320" cy="180" r="6" fill="#fbbf24" opacity="0.5"/>
-  <circle cx="320" cy="180" r="3" fill="#fbbf24" opacity="0.8"/>
-  <!-- Amplitude labels -->
-  <line x1="60" y1="100" x2="60" y2="260" class="ss" stroke-width="1" stroke-dasharray="3 3" opacity="0.15"/>
-  <line x1="580" y1="100" x2="580" y2="260" class="ss" stroke-width="1" stroke-dasharray="3 3" opacity="0.15"/>
+
+  <!-- Subtle baseline -->
+  <line x1="72" y1="180" x2="568" y2="180" class="ss" stroke-width="1" opacity="0.22"/>
+
+  <!-- Left: Primary noise wave (amber) -->
+  <path d="M76 180 C96 106 116 106 136 180 C156 254 176 254 196 180 C216 106 236 106 256 180 C272 232 286 220 302 180"
+        stroke="url(#ag)" stroke-width="3" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Left: Anti-noise wave in exact phase opposition (warm stone dashed) -->
+  <path d="M76 180 C96 254 116 254 136 180 C156 106 176 106 196 180 C216 254 236 254 256 180 C272 128 286 140 302 180"
+        class="ss" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.58"/>
+
+  <!-- Center: Phase-cancellation summation node -->
+  <circle cx="320" cy="180" r="18" fill="#d97706" opacity="0.12"/>
+  <circle cx="320" cy="180" r="18" class="sa" stroke-width="1.8" opacity="0.72"/>
+  <line x1="313" y1="180" x2="327" y2="180" class="sa" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <line x1="320" y1="173" x2="320" y2="187" class="sa" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Right: Rapidly damped residual settling into silence -->
+  <path d="M338 180 C348 164 358 164 368 180 C376 190 384 190 392 180 C398 176 404 176 410 180 L564 180"
+        stroke="url(#ag)" stroke-width="2.8" stroke-linecap="round" opacity="0.82"/>
+
+  <!-- End calm indicator dot -->
+  <circle cx="564" cy="180" r="4" fill="#fbbf24" opacity="0.9"/>
 </svg>
