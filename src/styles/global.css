@@ -72,22 +72,12 @@
   .tag {
     @apply inline-flex items-center px-3.5 py-1 rounded-full text-sm font-medium;
     @apply bg-accent/10 border border-transparent text-accent;
-    @apply transition-all duration-200;
-  }
-
-  .tag:hover {
-    @apply bg-accent text-white shadow-lg shadow-accent/25 -translate-y-0.5;
   }
 
   /* Secondary tag badge styling (Domain & Product - warm stone neutral) */
   .tag-secondary {
     @apply inline-flex items-center px-3.5 py-1 rounded-full text-sm font-medium;
     @apply bg-background border border-border text-foreground-secondary;
-    @apply transition-all duration-200;
-  }
-
-  .tag-secondary:hover {
-    @apply border-accent/60 text-foreground -translate-y-0.5;
   }
 
   /* Prose styling for markdown content */
@@ -211,23 +201,6 @@
     @apply backdrop-blur-md bg-background/80;
   }
 
-  /* Scroll animations - blur variant */
-  .animate-on-scroll-blur {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(10px);
-    transition:
-      opacity 0.6s ease-out,
-      filter 0.6s ease-out,
-      transform 0.6s ease-out;
-  }
-
-  .animate-on-scroll-blur.is-visible {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
-
   /* Scroll animations */
   .animate-on-scroll {
     opacity: 0;
@@ -341,32 +314,6 @@
     transform: translateY(0);
   }
 
-  /* CTA entrance animation */
-  .animate-cta-entrance {
-    opacity: 0;
-    animation: slide-up-cta 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: 1.2s;
-  }
-
-  @keyframes slide-up-cta {
-    0% {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    70% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    85% {
-      box-shadow: 0 0 20px 4px rgba(var(--color-accent), 0.15);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-      box-shadow: none;
-    }
-  }
-
   /* Timeline line draw */
   .timeline-line {
     height: 0;
@@ -411,17 +358,8 @@
       animation-duration: 0.3s;
     }
 
-    .animate-on-scroll,
-    .animate-on-scroll-blur {
+    .animate-on-scroll {
       transition-duration: 0.3s;
-    }
-
-    .animate-on-scroll-blur {
-      filter: none;
-    }
-
-    [style*="animation-delay"] {
-      animation-delay: 0.5s !important;
     }
 
     .stagger-item,
@@ -438,11 +376,6 @@
     .stagger-item-left.is-visible,
     .stagger-item-right.is-visible {
       transform: translateY(0);
-    }
-
-    .animate-cta-entrance {
-      animation-delay: 0.4s;
-      animation-duration: 0.4s;
     }
 
     .timeline-line {
@@ -466,15 +399,9 @@
     scroll-behavior: auto !important;
   }
 
-  .animate-on-scroll,
-  .animate-on-scroll-blur {
+  .animate-on-scroll {
     opacity: 1;
     transform: none;
-    filter: none;
-  }
-
-  .animate-blob {
-    animation: none;
   }
 
   .animate-pulse-glow {
@@ -494,11 +421,6 @@
   .skill-tag-animate {
     opacity: 1;
     transform: none;
-  }
-
-  .animate-cta-entrance {
-    opacity: 1;
-    animation: none;
   }
 
   .timeline-line {

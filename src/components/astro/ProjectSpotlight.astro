@@ -1,7 +1,6 @@
 ---
 import { ArrowRight, ExternalLink, Star } from 'lucide-react';
 import { getProjectPath, useTranslations } from '@/i18n/utils';
-import { getTagClass, getTagLabel } from '@/lib/tags';
 import {
   getSpotlightProject,
   resolveCoverUrl,
@@ -41,19 +40,11 @@ const coverUrl = await resolveCoverUrl(data.cover);
           {data.title}
         </h2>
 
-        <p class="text-lg text-foreground-secondary mb-0 lg:mb-6 leading-relaxed stagger-item">
+        <p class="text-lg text-foreground-secondary mb-0 lg:mb-8 leading-relaxed stagger-item">
           {data.description}
         </p>
 
-        <!-- Tags & CTA: hidden on mobile, shown on desktop -->
-        <div class="hidden lg:flex flex-wrap gap-2 mb-6 stagger-item">
-          {data.tags.slice(0, 4).map(tag => (
-            <span class={getTagClass(tag)}>
-              {getTagLabel(tag, lang as Lang)}
-            </span>
-          ))}
-        </div>
-
+        <!-- CTA: hidden on mobile, shown on desktop -->
         <div class="hidden lg:flex flex-wrap items-center gap-3 stagger-item">
           <a
             href={projectUrl}
@@ -122,27 +113,11 @@ const coverUrl = await resolveCoverUrl(data.cover);
               </div>
             </div>
           )}
-
-          <!-- Hover Overlay (Desktop) -->
-          <div class="absolute inset-0 bg-background/60 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 hidden md:flex items-center justify-center">
-            <span class="inline-flex items-center gap-2 px-6 py-3 bg-foreground text-background rounded-xl font-medium shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-              {t('spotlight.btn')}
-              <ArrowRight className="w-4 h-4" />
-            </span>
-          </div>
         </div>
       </a>
 
-      <!-- Tags & CTA: mobile only, after image -->
+      <!-- CTA: mobile only, after image -->
       <div class="lg:hidden">
-        <div class="flex flex-wrap gap-2 mb-6">
-          {data.tags.slice(0, 4).map(tag => (
-            <span class={getTagClass(tag)}>
-              {getTagLabel(tag, lang as Lang)}
-            </span>
-          ))}
-        </div>
-
         <div class="flex flex-wrap items-center gap-3">
           <a
             href={projectUrl}

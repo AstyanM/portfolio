@@ -46,7 +46,7 @@ const projectsData = await Promise.all(
         <p class="text-lg text-foreground-secondary">{copy.intro}</p>
       </div>
 
-      <ProjectsPageClient client:visible years={years} projects={projectsData} lang={lang} />
+      <ProjectsPageClient client:load years={years} projects={projectsData} lang={lang} />
     </div>
   </section>
 </BaseLayout>
