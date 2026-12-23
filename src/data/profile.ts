@@ -32,7 +32,7 @@ export interface InternshipItem {
 }
 
 export interface TechStackCategory {
-  id: 'languages' | 'frameworks' | 'ai' | 'tools';
+  id: 'languages' | 'ai' | 'tools';
   label: Record<Lang, string>;
   items: string[];
 }
@@ -140,21 +140,16 @@ export const TECH_STACK: TechStackCategory[] = [
   {
     id: 'languages',
     label: { fr: 'Langages', en: 'Languages' },
-    items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C', 'LaTeX'],
-  },
-  {
-    id: 'frameworks',
-    label: { fr: 'Frameworks & Web', en: 'Frameworks & Web' },
-    items: ['React', 'Astro', 'FastAPI', 'TailwindCSS', 'Node.js'],
+    items: ['Python', 'SQL', 'C', 'LaTeX'],
   },
   {
     id: 'ai',
     label: { fr: 'IA & ML', en: 'AI & ML' },
-    items: ['Hugging Face', 'LLMs', 'Jupyter', 'Ollama', 'ComfyUI'],
+    items: ['PyTorch', 'scikit-learn', 'MCP', 'Jupyter', 'Ollama', 'Hugging Face'],
   },
   {
     id: 'tools',
     label: { fr: 'Outils & Infra', en: 'Tools & Infra' },
-    items: ['Git', 'Docker', 'PostgreSQL', 'Railway', 'n8n', 'Linux', 'Claude Code', 'Antigravity'],
+    items: ['Git', 'Docker', 'Linux', 'n8n', 'Railway', 'Claude Code'],
   },
 ];
