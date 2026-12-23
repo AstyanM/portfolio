@@ -6,6 +6,7 @@ tags: ["deep-learning", "sante", "recherche"]
 cover: "../../../assets/images/projects/traitement-de-sequences-enzymatiques-via-deep-lear/cover.svg"
 lang: en
 draft: false
+context: "centrale"
 teamSize: 2
 year: 2024
 month: 9

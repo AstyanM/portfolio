@@ -11,3 +11,12 @@ export {
   type Tag,
   type TagGroup,
 } from '@/lib/tags';
+
+export {
+  ALL_CONTEXTS as availableContexts,
+  ALL_CONTEXTS,
+  CONTEXT_META,
+  getContextLabel,
+  getContextKind,
+  type ProjectContext,
+} from '@/lib/contexts';

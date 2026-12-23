@@ -6,6 +6,7 @@ tags: ["deep-learning", "simulation", "recherche"]
 cover: "../../../assets/images/projects/controle-de-freinage-par-reseau-de-neurones/cover.svg"
 lang: en
 draft: false
+context: "trento"
 teamSize: 1
 year: 2025
 month: 6

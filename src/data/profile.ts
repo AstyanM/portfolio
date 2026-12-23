@@ -12,6 +12,11 @@ export const PROFILE = {
   },
 } as const;
 
+export interface RelatedProjectLink {
+  slug: string;
+  label: Record<Lang, string>;
+}
+
 export interface EducationItem {
   name: string;
   location: Record<Lang, string>;
@@ -19,6 +24,7 @@ export interface EducationItem {
   detail: Record<Lang, string>;
   icon: 'centrale' | 'trento' | 'kleber';
   description: Record<Lang, string[]>;
+  relatedProjects?: RelatedProjectLink[];
 }
 
 export interface InternshipItem {
@@ -29,6 +35,7 @@ export interface InternshipItem {
   location: Record<Lang, string>;
   upcoming: boolean;
   description: Record<Lang, string[]>;
+  relatedProjects?: RelatedProjectLink[];
 }
 
 export interface TechStackCategory {
@@ -54,6 +61,16 @@ export const EDUCATION: EducationItem[] = [
         'NLP/LLM project with SIB for clinical decision support',
       ],
     },
+    relatedProjects: [
+      {
+        slug: 'faire-parler-les-donnees-medicales',
+        label: { fr: 'Données médicales (SIB)', en: 'Medical Data (SIB)' },
+      },
+      {
+        slug: 'creation-dune-radio',
+        label: { fr: 'Radio FM', en: 'FM Radio' },
+      },
+    ],
   },
   {
     name: 'Università di Trento',
@@ -65,6 +82,16 @@ export const EDUCATION: EducationItem[] = [
       fr: ['Cours spécialisés en data science et intelligence artificielle'],
       en: ['Specialized courses in data science and artificial intelligence'],
     },
+    relatedProjects: [
+      {
+        slug: 'adaptation-few-shot-de-modeles-vision-langage',
+        label: { fr: 'Few-Shot CLIP', en: 'Few-Shot CLIP' },
+      },
+      {
+        slug: 'controle-de-freinage-par-reseau-de-neurones',
+        label: { fr: 'ABS NARMA-L2', en: 'ABS NARMA-L2' },
+      },
+    ],
   },
   {
     name: 'Lycée Kléber',
@@ -82,6 +109,12 @@ export const EDUCATION: EducationItem[] = [
         'Theoretical and practical preparation for competitive exams',
       ],
     },
+    relatedProjects: [
+      {
+        slug: 'conception-dun-systeme-de-reduction-de-bruit-acti',
+        label: { fr: 'Réduction de bruit active', en: 'Active Noise Cancellation' },
+      },
+    ],
   },
 ];
 
@@ -133,6 +166,16 @@ export const INTERNSHIPS: InternshipItem[] = [
         'Process automation with n8n',
       ],
     },
+    relatedProjects: [
+      {
+        slug: 'simulateur-parcoursup',
+        label: { fr: 'Simulateur Parcoursup', en: 'Parcoursup Simulator' },
+      },
+      {
+        slug: 'redaction-de-projets-motives',
+        label: { fr: 'Projets motivés', en: 'Motivation Letters' },
+      },
+    ],
   },
 ];
 

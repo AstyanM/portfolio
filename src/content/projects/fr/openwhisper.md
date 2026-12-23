@@ -6,6 +6,7 @@ tags: ["llm-nlp", "web-app", "securite"]
 cover: "../../../assets/images/projects/openwhisper/cover.svg"
 lang: fr
 draft: false
+context: "personal"
 teamSize: 1
 year: 2026
 month: 2

@@ -6,6 +6,7 @@ tags: ["llm-nlp", "data-science", "web-app"]
 cover: "../../../assets/images/projects/redaction-de-projets-motives/cover.svg"
 lang: en
 draft: false
+context: "prevision"
 teamSize: 1
 year: 2025
 month: 11

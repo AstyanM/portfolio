@@ -6,6 +6,7 @@ tags: ["deep-learning", "llm-nlp", "recherche"]
 cover: "../../../assets/images/projects/nano-gpt/cover.svg"
 lang: fr
 draft: false
+context: "personal"
 teamSize: 2
 year: 2026
 month: 12

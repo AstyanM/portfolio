@@ -6,6 +6,7 @@ tags: ["deep-learning", "recherche"]
 cover: "../../../assets/images/projects/adaptation-few-shot-de-modeles-vision-langage/cover.svg"
 lang: en
 draft: false
+context: "trento"
 teamSize: 2
 year: 2025
 month: 6

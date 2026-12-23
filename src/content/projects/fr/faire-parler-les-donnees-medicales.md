@@ -7,6 +7,7 @@ tags: ["llm-nlp", "data-science", "sante"]
 cover: "../../../assets/images/projects/faire-parler-les-donnees-medicales/cover.svg"
 lang: fr
 draft: false
+context: "centrale-sib"
 teamSize: 12
 year: 2024
 month: 11

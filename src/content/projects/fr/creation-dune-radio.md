@@ -6,6 +6,7 @@ tags: ["signal-hardware"]
 cover: "../../../assets/images/projects/creation-dune-radio/cover.svg"
 lang: fr
 draft: false
+context: "centrale"
 teamSize: 2
 year: 2024
 month: 12

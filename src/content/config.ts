@@ -1,5 +1,5 @@
 import { defineCollection, z } from 'astro:content';
-import { availableTags } from '@/consts';
+import { availableTags, availableContexts } from '@/consts';
 
 // Schema for bibliography/source entries
 const sourceSchema = z.object({
@@ -51,6 +51,8 @@ const projectsCollection = defineCollection({
     draft: z.boolean().default(false),
     // Met le projet en avant dans la section Spotlight de la page d'accueil
     featured: z.boolean().default(false),
+    // Contexte du projet (stage, école, projet personnel)
+    context: z.enum(availableContexts).optional(),
     // Lien externe vers le projet (si applicable)
     liveUrl: z.string().url().optional(),
     // Lien vers le repo GitHub (si applicable)

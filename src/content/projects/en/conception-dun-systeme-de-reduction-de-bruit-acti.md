@@ -6,6 +6,7 @@ tags: ["signal-hardware"]
 cover: "../../../assets/images/projects/conception-dun-systeme-de-reduction-de-bruit-acti/cover.svg"
 lang: en
 draft: false
+context: "kleber"
 teamSize: 2
 year: 2023
 month: 9

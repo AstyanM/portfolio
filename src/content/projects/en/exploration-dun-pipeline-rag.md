@@ -6,6 +6,7 @@ tags: ["llm-nlp", "data-science", "recherche"]
 cover: "../../../assets/images/projects/exploration-dun-pipeline-rag/cover.svg"
 lang: en
 draft: false
+context: "personal"
 teamSize: 1
 year: 2026
 month: 3
