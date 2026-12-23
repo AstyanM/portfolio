@@ -64,7 +64,7 @@ const currentPath = Astro.url.pathname;
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 entry.target.classList.add('is-visible');
-                const items = entry.target.querySelectorAll(
+                const items = entry.target.querySelectorAll<HTMLElement>(
                   '.stagger-item, .stagger-item-left, .stagger-item-right, .stagger-item-scale'
                 );
                 items.forEach((item, i) => {
@@ -96,7 +96,7 @@ const currentPath = Astro.url.pathname;
           const isInViewport = rect.top < window.innerHeight && rect.bottom > 0;
           if (isInViewport) {
             container.classList.add('is-visible');
-            const items = container.querySelectorAll(
+            const items = container.querySelectorAll<HTMLElement>(
               '.stagger-item, .stagger-item-left, .stagger-item-right, .stagger-item-scale'
             );
             items.forEach((item, i) => {
