@@ -59,12 +59,26 @@ if (!fs.existsSync(DIST_DIR)) {
 
 const errors = [];
 
-// 1. Check all internal href/src references in built HTML files
+// 1. Check all internal href/src references and og:image meta tags in built HTML files
 const htmlFiles = walk(DIST_DIR).filter((f) => f.endsWith('.html'));
 const attrRegex = /(?:href|src)="([^"]+)"/g;
+const ogImgRegex = /property="og:image"\s+content="https:\/\/astyanm\.github\.io(\/[^"]+)"/g;
 
 for (const htmlFile of htmlFiles) {
   const html = fs.readFileSync(htmlFile, 'utf8');
+  let ogMatch;
+  while ((ogMatch = ogImgRegex.exec(html)) !== null) {
+    const rawOg = ogMatch[1];
+    if (!rawOg.startsWith(`${BASE_PATH}/`)) {
+      errors.push(`${path.relative(DIST_DIR, htmlFile)}: og:image missing "${BASE_PATH}/" prefix: "${rawOg}"`);
+      continue;
+    }
+    const ogRel = rawOg.slice(BASE_PATH.length);
+    const ogCheck = existsExact(DIST_DIR, ogRel);
+    if (!ogCheck.exists) {
+      errors.push(`${path.relative(DIST_DIR, htmlFile)}: broken og:image "${rawOg}"`);
+    }
+  }
   let match;
   while ((match = attrRegex.exec(html)) !== null) {
     const raw = match[1];
